@@ -1,0 +1,114 @@
+<div class="sidebar-container">
+    <!-- 1. Phần Trên: logo & tháo tác Dark/Bright-->
+    <header class="sidebar-header">
+        <!-- Logo-->
+        <div class="sidebar-logo"></div>
+
+        <!-- Tháo tác Dark/Bright-->
+        <div class="theme-switch-wrapper" title="Dark/Bright">
+            <span class="theme-icon-sun">🌤</span>
+            <button 
+                    type="button" id="theme-toggle-btn" 
+                    class="theme-toggle" role="switch" 
+                    aria-checked="false" aria-label="Chuyển chế độ Sáng / Tối">
+                <span class="theme-toggle-thumb"></span>
+            </button>
+            <span class="theme-icon-moon">⏾</span>
+        </div>
+    </header>
+
+    <!-- 2. Phần Giữa: Gửi tin nhắn, Nhóm chat, Bàn bè-->
+    <div class="sidebar-body">
+        <!-- Nút Gửi Tin Nhắn Mới -->
+        <button type="button" id="btn-new-message" class="new-message-card">
+            <span class="new-message-icon" aria-hidden="true"></span>
+            <span class="new-message-label">Gửi Tin Nhắn Mới</span>
+        </button>
+
+        <!-- Danh sách Nhóm Chat -->
+        <section class="sidebar-section" aria-label="Nhóm chat">
+            <div class="section-header">
+                <h2 class="section-title">NHÓM CHAT</h2>
+                <button 
+                    type="button" 
+                    id="create-group" 
+                    class="icon-create-group" 
+                    title="Tạo nhóm chat mới" 
+                    aria-label="Tạo nhóm chat mới">+</button>
+            </div>
+            <div id="group-list" class="conversation-list">
+
+            </div>
+        </section>
+
+
+        <!-- Danh sách Bạn Bè -->
+        <section class="sidebar-section" aria-label="Bạn bè">
+            <div class="section-header">
+                <h2 class="section-title">BẠN BÈ</h2>
+                <button
+                    type="button"
+                    id="add-friend"
+                    class="icon-create-friend"
+                    title="Thêm bạn bè"
+                    aria-label="Thêm bạn bè">+</button>
+            </div>
+            <div id="friend-list" class="conversation-list">
+
+            </div>
+        </section>
+    </div>
+
+    <!-- 3. Phần Cuối: Profile & Menu-->
+    <footer class="sidebar-footer">
+
+        <!-- Cửa xổ khi bấm vào thanh Profile -->
+        <div id="profile-popover-menu" class="profile-popover" role="menu" aria-label="Menu tài khoản">
+            <!-- 1. Thông tin người dùng -->
+            <div class="profile-menu-header">
+                <div class="avatar-cricle"></div>
+                <div class="profile-menu-infor">
+                    <span class="profile-menu-name">Người dùng</span>
+                    <span class="profile-menu-usename">@username</span>
+                    <span class="profile-menu-status">● Trực tuyến</span>
+                </div>
+            </div>
+
+            <!-- 2. Hồ sơ cá nhân -->
+            <button type="button" id="btn-personal-profile" class="profile-menu-item" role="menuitem" aria-label="Thông báo">
+                <span class="menu-item-icon">👤</span>
+                <span>Hồ sơ cá nhân</span>
+            </button>
+
+            <!-- 3. Thông báo -->
+            <button type="button" id="btn-notifications" class="profile-menu-item" role="menuitem" aria-label="Thông báo">
+                <span class="menu-item-icon">🔔</span>
+                <span>Thông báo</span>
+            </button>
+
+            <!-- 4. Đăng xuất -->
+            <button type="button" id="logout-btn" class="profile-menu-item logout-item js-logout-btn" role="menu-item">
+                <span class="menu-item-icon">↪</span>
+                <span>Đăng xuất</span>
+            </button>
+
+            <!-- 5. Footer -->
+            <div class="profile-menu-footer">
+                <span class="app-name">Moji Chat ● Version 1.0.0</span>
+            </div>
+
+        </div>
+
+        <!-- Thanh  Profile ở đáy Sidebar -->
+        <div id="profile-summary-btn" class="profile-summary" title="Tài khoản & Cài đặt">
+            <div class="avatar-cricle"></div>
+            <div class="profile-info">
+                <span class="profile-name">Người dùng</span>
+                <span class="profile-status">● Trực tuyến</span>
+            </div>
+        </div>
+        <button type="button" class="btn-logout js-logout-btn" title="Đăng xuất">
+            Đăng xuất
+        </button>
+    </footer>
+</div>

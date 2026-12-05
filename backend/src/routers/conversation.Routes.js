@@ -6,14 +6,17 @@ import {
   getMessage,
   removeConversation,
 } from "../controllers/conversation.Controller.js";
-import { checkFriendship } from "../middleware/friend.middleware.js";
 
 const router = express.Router();
 
-router.post("/", checkFriendship, createConversation);
+// Tạo cuộc trò chuyện
+router.post("/", createConversation);
+// Xóa cuộc trò chuyện
 router.delete("/", deleteConversation);
+// lấy thông tin cuộc trò chuyện
 router.get("/", getConversations);
 router.delete("/:conversationId", removeConversation);
+// Lấy toàn bộ tin nhắn trong cuộc hội thoại
 router.post("/:conversationId/message", getMessage);
 
 export default router;

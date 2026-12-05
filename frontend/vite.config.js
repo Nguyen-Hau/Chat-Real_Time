@@ -14,7 +14,7 @@ export default defineConfig({
   },
   // 2. Mặc định mở trang index khi chạy npm run dev
   server: {
-    open: "/src/pages/html/login.html",
+    open: "/login",
   },
   // 3. Plugin hỗ trợ điều hướng đường dẫn ngắn (Rewrite URL) khi phát triển
   plugins: [

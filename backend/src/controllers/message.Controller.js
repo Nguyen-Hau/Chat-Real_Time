@@ -4,7 +4,6 @@ import { updateConversationAfterCreateMessage } from "../utils/messageHelper.js"
 import {
   createConversation,
   getConversations,
-  removeMessage,
 } from "../controllers/conversation.Controller.js";
 
 // Thiết kế giao tiếp 1-1
@@ -59,21 +58,24 @@ export const sendDirectMessage = async (req, res) => {
 // Thiết kế giao tiếp nhóm
 export const sendGroupMessage = async (req, res) => {
   try {
-    const { recipientId, content, conversationId } = req.body;
+    const { content, conversationId } = req.body;
     const senderId = req.user._id;
+    const conversation = req.conversation;
 
     if (!content) {
       return res.status(400).json({ message: "Thiếu nội dung!" });
     }
 
-    if (conversationId) {
-      conversation = await Conversation.findById({ _id: conversationId });
-    }
+    const message = await Message.create({ conversationId, senderId, content });
+
+    updateConversationAfterCreateMessage(conversation, message, senderId);
+
+    await conversation.save();
+
+    return res.status(201).json({ message });
   } catch (error) {
-    console.error("Lỗi gửi nội dung", error);
-    return res.status(500).json({
-      message: "Lỗi hệ thống: " + error.message,
-    });
+    console.error("Lỗi xảy ra khi gửi tin nhắn nhóm: ", error);
+    return res.status(500).json({ message: "Lỗi hệ thống: " + error.message });
   }
 };
 

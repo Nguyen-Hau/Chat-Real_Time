@@ -1,11 +1,22 @@
-import { getToken, setToken } from "../axios.js";
+import { setToken } from "../axios.js";
 import { authService } from "../services/auth.service.js";
 
 // 0. Tự động chuyển hướng sang chat.html nếu đã đăng nhập từ trước
-const currentUser = localStorage.getItem("currentUser");
-if (currentUser) {
-  window.location.href = "chat.html";
+async function checkExistingSession() {
+  const currentUser = localStorage.getItem("currentUser");
+  if (!currentUser) return;
+  try {
+    const response = await authService.refreshToken();
+    if (response.data?.accessToken) {
+      setToken(response.data.accessToken);
+      window.location.href = "/chat";
+    }
+  } catch {
+    localStorage.removeItem(currentUser);
+  }
 }
+
+checkExistingSession();
 
 const showToSignin = document.getElementById("show-to-signin");
 const showToSignup = document.getElementById("show-to-signup");
@@ -36,6 +47,15 @@ function cleanError(inputElement) {
   }
 }
 
+function showError(inpurtElement, message) {
+  const formGroup = inputElement.parentElement;
+  formGroup.classList.add("invalid");
+  const errorElement = formGroup.querySelector(".form-message");
+  if (errorElement) {
+    errorElement.innerText = message;
+  }
+}
+
 // 4.Xử lý Submit Form Đăng Nhập
 signinForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -55,7 +75,7 @@ signinForm.addEventListener("submit", async (event) => {
       }
       alert("Đăng nhập thành công!");
 
-      window.location.href = "chat.html";
+      window.location.href = "/chat";
     }
   } catch (error) {
     console.error("Lỗi đăng nhập: ", error);

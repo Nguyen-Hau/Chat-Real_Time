@@ -2,7 +2,7 @@ import { setToken } from "../axios.js";
 import { authService } from "../services/auth.service.js";
 
 document.addEventListener("click", async (envent) => {
-  const logoutBtn = envent.target.closest("#logout-btn");
+  const logoutBtn = envent.target.closest(".js-logout-btn");
 
   if (logoutBtn) {
     try {
@@ -16,7 +16,7 @@ document.addEventListener("click", async (envent) => {
       localStorage.removeItem("currentUser");
 
       // 3. Chuyển về trang Đăng Nhập
-      window.location.href = "login.html";
+      window.location.href = "/login";
     }
   }
 });

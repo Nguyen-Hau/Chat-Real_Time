@@ -1,29 +1,26 @@
-import "./logout.js";
+/*
+import { setToken } from "../axios.js";
 import { authService } from "../services/auth.service.js";
-import { setToken, getToken } from "../axios.js";
+import { chatService } from "../services/chat.service.js";
+import logoUrl from "../../../assets/logos/logo.png";
+*/
 
-// Hàm khởi tạo ứng dụng Chat
-async function initChatApp() {
-  try {
-    // 1. Âm thầm xin lại AccessToken mới bằng HttpOnly Cookie
-    const response = await authService.refreshToken();
-    const newAccessToken = response.data.accessToken;
-    // 2. Nạp AccessToken vào bô nhớ Ram Tạm thời inMemory
-    setToken(newAccessToken);
-    console.log("Đã nhập thành công AccessToken mới vào RAM!");
+import chatMenuHtml from "../../html/pages-chat/chat-menu.html?raw";
+import chatBoxHtml from "../../html/pages-chat/chat-box.html?raw";
+import chatModalHtml from "../../html/pages-chat/chat-modal.html?raw";
 
-    //3.
-  } catch (error) {
-    // Thông báo lỗi đăng nhập vào Acc
-    console.error("Phiên đăng nhập hết hạn hoặc chưa đăng nhập: ", error);
+import { initChatBox } from "./chat/chat-box.js";
+import { initChatMenu } from "./chat/chat-menu.js";
+import { initChatModals } from "./chat/chat-modal.js";
 
-    // 2. Dọn dẹp sạch sẽ bộ nhớ ở Frontend
-    setToken(null);
-    localStorage.removeItem("currentUser");
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Nạp đồng thời 3 file giao diện từ pages-chat/ vào chat.html
+  document.getElementById("slot-chat-menu").innerHTML = chatMenuHtml;
+  document.getElementById("slot-chat-box").innerHTML = chatBoxHtml;
+  document.getElementById("slot-chat-modal").innerHTML = chatModalHtml;
 
-    alert("Vui lòng đăng nhập để tiếp tục!");
-    window.location.href = "login.html"; // Chuyển về trang đăng nhập nếu login ko thành
-  }
-}
-
-document.addEventListener("DOMContentLoaded", initChatApp);
+  // 2. Khởi chạy logic cho từng phân khu sau khi DOM đã nạp xong
+  initChatMenu();
+  initChatBox();
+  initChatModals();
+});

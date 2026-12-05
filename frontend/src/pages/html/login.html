@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đăng Nhập / Đăng Ký - Chat Real-Time</title>
 
-    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="/src/pages/css/login.css">
 </head>
 <body>
-    <header class="auth-container">
-        <img src="../../assets/image/rocket-icon.svg" alt="rocket icon">
-        <img src="../../assets/image/laptop-icon.svg" alt="laptop icon">
+    <main class="auth-container">
+        <img src="/src/assets/image/rocket-icon.svg" alt="rocket icon">
+        <img src="/src/assets/image/laptop-icon.svg" alt="laptop icon">
         <!-- FORM ĐĂNG NHẬP-->
         <form id="signin-form" class="auth-card-tab">
             <div class="auth-form-content">
@@ -88,19 +88,19 @@
                     <!--Phone-->
                     <div class="form-group">
                         <label for="signup-phone">Số Điện Thoại</label>
-                        <input type="tel" id="signup-phone" placeholder="Nhập Số Điện Thoại" required>
+                        <input type="tel" id="signup-phone" name="phone" placeholder="Nhập Số Điện Thoại" required>
                         <small class="form-message"></small>
                     </div>
 
                     <!--Password-->
                     <div class="form-group">
                         <label for="signup-password">Mật khẩu</label>
-                        <input type="password" id="signup-password" placeholder="Nhập Mật Khẩu" autocomplete="new-password" required>
+                        <input type="password" id="signup-password" name="password" placeholder="Nhập Mật Khẩu" autocomplete="new-password" required>
                         <small class="form-message"></small>
                     </div>
                     <div class="form-group">
                         <label for="signup-password-confirm">Nhập lại Mật khẩu</label>
-                        <input type="password" id="signup-password-confirm" placeholder="Xác Nhận Mật Khẩu" autocomplete="new-password" required>
+                        <input type="password" id="signup-password-confirm" name="passwordConfirm" placeholder="Xác Nhận Mật Khẩu" autocomplete="new-password" required>
                         <small class="form-message"></small>
                     </div>
 
@@ -116,7 +116,7 @@
 
             <div class="img-right-signup"></div>
         </form>
-    </header>
+    </main>
 
     <!--Footer Terms-->
     <footer class="auth-footer">

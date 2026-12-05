@@ -70,8 +70,12 @@
         }
     }
 
-    .auth-foote {
+    .auth-footer {
         text-align: center;
+    }
+
+    .message-row {
+        max-width: 84%;
     }
 }
 
@@ -87,7 +91,7 @@
 
     .auth-container {
         max-width: 90%;
-        padding: 10px auto;
+        padding: 10px 0;
     }
 
     .auth-header h1 {
@@ -97,5 +101,51 @@
     .auth-header p {
         font-size: 1rem;
     }
+
+    .chat-header {
+        padding: 10px 12px;
+    }
+
+    /*
+    CHAT
+    */
+    .chat-layout {
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .sidebar-wrapper {
+        width: 100%;
+        min-width: 100%;
+    }
+
+    .chatbox-header {
+        min-height: 68px;
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .chat-peer-avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .chat-peer-name {
+        font-size: 14px;
+    }
+
+    .chat-peer-status {
+        font-size: 11px;
+    }
+
+    .header-icon-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .chat-header-actions {
+        gap: 2px;
+    }
+
 
 }

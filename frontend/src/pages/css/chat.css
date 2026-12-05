@@ -1,0 +1,135 @@
+body {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden; /* Khóa cuộn trang tổng, chỉ cuộn bên trong danh sách & tin nhắn */
+    background: var(--bg-gradient);
+    color: var(--card-bg);    
+    transition: background 0.3s ease, color 0.3s ease;
+
+}
+
+/* Khi chuyển sang Dark Mode, đổi nền tổng thể sang tông tối sâu */
+:root[data-theme="dark"] body {
+    background: var(--card-bg);
+}
+
+/* Bố cục tổng quan của 2 khối menu - box*/
+.chat-layout {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    padding: 10px;
+    gap: 5px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/*
+Trạng thái đóng/thu gọn Sidebar
+*/
+.chat-layout.sidebar-collapsed .sidebar-wrapper {
+    width: 0;
+    min-width: 0;
+    max-width: 0;
+
+    flex: 0 0 0%;
+
+    opacity: 0;
+    border-width: 0;
+    padding: 0;
+
+    margin-right: -15px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+
+/*
+KHỐI SIDEBAR BÊN TRÁI
+*/
+.sidebar-wrapper {
+    display: flex;
+    flex-direction: column;
+
+    /* Cố định chiều rộng Sidebar */
+    width: 30%;
+    min-width: 280px;
+    max-width: 380px;
+
+    flex: 0 0 30%;
+    flex-shrink: 0;
+
+    min-height: 0;
+    height: 100%;
+
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+
+    overflow: hidden;
+    box-sizing: border-box;
+
+    transition:
+        width 0.3s ease,
+        opacity 0.3s ease;
+}
+
+/*
+KHỐI KHUNG CHAT BÊN PHẢI
+*/
+.chatbox-wrapper {
+    flex: 1 1 0%;
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+
+    overflow: hidden;
+    position: relative;
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.3s ease,
+        border-radius 0.3s ease;
+}
+
+/*
+========================================================
+========================================================
+*/
+
+/* 
+Tùy chỉnh thanh cuộn (Scrollbar) mảnh và bo tròn cho toàn bộ vùng chat 
+*/
+.chat-layout ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.chat-layout ::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-layout ::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 999px;
+}
+
+.chat-layout ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-muted);
+}
+
+/* 
+Tiện ích chung dùng xuyên suốt các file con 
+*/
+.hidden {
+    display: none !important;
+}

@@ -1,0 +1,115 @@
+<div class="chatbox-container">
+    <!-- MÀN HÌNH CHÀO MỪNG KHI CHƯA CHỌN CUỘC TRÒ CHUYỆN -->
+<!--     <div id="chat-welcome" class="welcome">
+        <button
+            type="button"
+            id="btn-toggle-sidebar"
+            class="btn-toggle-sidebar"
+            role="Đóng/Mở Menu"
+            title="Đóng/Mở Menu"> ◫ </button>
+        <div class="welcome-circle"></div>
+        <h2>Chào mừng bạn đến với Ứng Dụng Web Chat</h2>
+        <p>Chọn một cuộc hội thoại để bắt đầu chat!</p>
+     </div>
+-->
+    <!-- KHUNG CHAT HOẠT ĐỘNG -->
+    <div id="chat-active" class="active-chat">
+        <!-- 1. TRÊN CÙNG (HEADER): Header người nhận / nhóm -->
+        <header class="chatbox-header">
+            <!---->
+            <button
+                type="button"
+                id="btn-toggle-sidebar"
+                class="header-icon-btn"
+                aria-label="Đóng hoặc mở danh sách hội thoại"
+                title="Đóng/Mở danh sách hội thoại">
+                ◫
+            </button>
+
+            <!---->
+            <div class="chat-peer-infor">
+                <div class="chat-peer-avatar">
+                    <img src="/src/assets/avatar/images02.png" alt="Avatar">
+                    <span class="peer-online-indicator"></span>
+                </div>
+
+                <div class="chat-peer-details">
+                    <h3 class="chat-peer-name">Name</h3>
+                    <span class="chat-peer-status">
+                        <span class="status-dot"></span>
+                        Đang hoạt động
+                    </span>
+                </div>
+            </div>
+
+            <!---->
+            <div class="chat-header-actions">
+                <button 
+                    type="button"
+                    id="btn-search-chat"
+                    class="header-icon-btn"
+                    title="Tìm kiếm tin nhắn"
+                    aria-label="Tìm kiếm tin nhắn">⌕</button>
+
+                <button
+                    type="button"
+                    id="btn-chat-more"
+                    class="header-icon-btn"
+                    title="Tùy chọn cuộc trò chuyện"
+                    aria-label="Tùy chọn cuộc trò chuyện">⋯</button>
+            </div>
+        </header>
+
+        <!-- 2. PHẦN GIỮA (BODY): Vùng hiển thị tin nhắn (cuộn độc lập) -->
+<!--        <div id="chat-message-body" class="chatbox-body">
+            <div class="empty-chat-notice">
+                Chưa có tin nhắn nào trong cuộc trò chuyện này.
+            </div>
+        </div>
+-->
+        <!-- 3. CUỐI CÙNG (INPUT): Gửi ảnh/file, ô nhập text, Emoji và nút Gửi -->
+        <footer class="chatbox-footer">
+            <form id="send-message-form" class="input-message">
+                <!-- Đính kèm tệp -->
+                <label 
+                    for="chat-file-input" 
+                    class="input-icon-btn" 
+                    title="Gửi ảnh hoặc tệp"></label>
+                <input 
+                    type="file" 
+                    id="chat-file-input" 
+                    class="hidden" 
+                    accept="image/*,.pdf,.doc,.docx">
+
+                <!-- Ô nhập nội dung -->
+                <textarea 
+                    id="chat-text-input"
+                    rows="1" 
+                    placeholder="Soạn tin nhắn..." 
+                    autocomplete="off"
+                    aria-label="Nội dung tin nhắn"></textarea>
+
+                <!-- Emoji -->
+                <button 
+                    type="button" 
+                    id="btn-toggle-emoji" 
+                    class="input-icon-btn" 
+                    title="Chèn biểu tượng cảm xúc">
+                    <img src="/src/assets/logos/emoji01.png" alt="Emoji">
+                </button>
+
+                <!-- Gửi tin nhắn -->
+                <button 
+                    type="submit" 
+                    id="btn-submit" 
+                    class="btn-send-gradient" 
+                    title="Gửi tin nhắn"
+                    aria-label="Gửi tin nhắn">
+                    <img src="/src/assets/logos/submit-emoji.png" alt="Gửi tin nhắn">
+                </button>
+
+            </form>
+        </footer>
+
+    </div>
+</div>

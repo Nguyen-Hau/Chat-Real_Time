@@ -1,18 +1,34 @@
 <!DOCTYPE html>
-<html lang="vi">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Chat Real-Time</title>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moji - Chat Real-Time</title>
 
-        <link rel="stylesheet" href="../css/theme.css">
-        <link rel="stylesheet" href="../css/chat.css">
-        <link rel="stylesheet" href="../css/sidebar.css">
-    </head>
-    <body>
+    <link rel="stylesheet" href="/src/pages/css/theme.css">
+    <link rel="stylesheet" href="/src/pages/css/chat.css">
+    <link rel="stylesheet" href="/src/pages/css/responsive.css">
 
+    <!-- Liên kết các file Chat HTML -->
+    <link rel="stylesheet" href="/src/pages/css/page-chat/chat-menu.css">
+    <link rel="stylesheet" href="/src/pages/css/page-chat/chat-box.css">
+    <link rel="stylesheet" href="/src/pages/css/page-chat/chat-modal.css">
 
-        <script type="module" src="../js/pages/chat.js"></script>
-        <script type="module" src="../js/pages/logout.js"></script>
-    </body>
+</head>
+<body>
+    <!-- -->
+    <div id="app-chat" class="chat-layout">
+        <!--1. Sidebar bên TRÁI-->
+        <aside id="slot-chat-menu" class="sidebar-wrapper"></aside>
+
+        <!--2. Sidebar bên PHẢI-->
+        <main id="slot-chat-box" class="chatbox-wrapper"></main>
+    </div>
+
+    <!-- Toàn bộ các modal-->
+    <div id="slot-chat-modal"></div>
+
+    <script type="module" src="/src/pages/js/pages/chat.js"></script>
+    <script type="module" src="/src/pages/js/pages/logout.js"></script>
+</body>
 </html>

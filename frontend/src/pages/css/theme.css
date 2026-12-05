@@ -1,3 +1,4 @@
+
 html, body, div, span, applet, object, iframe,
 h1, h2, h3, h4, h5, h6, p, blockquote, pre,
 a, abbr, acronym, address, big, cite, code,
@@ -43,12 +44,14 @@ table {
 }
 
 :root {
-    --primary-color: #6c2bd9;       /* Màu tím chủ đạo */
+    --primary-color: #6e3dc2;       /* Màu tím chủ đạo */
     --primary-hover: #5b21b6;       /* Màu tím đậm hơn khi hover button */
     --bg-gradient: linear-gradient(135deg, #f3f0ff 0%, #e0e7ff 100%);
     --card-bg: #ffffff;
     --text-color: #1f2937;
     --text-muted: #6b7280;
+    --text-status: #22c55e;
+
     /*border-radius / box-shadow*/
     --border-color: #e5e7eb;
     --p-500: hsl(228, 81%, 63%);
@@ -94,6 +97,18 @@ table {
     --caption-font-size: 0.875rem; /* 12px */
     --caption-line-height: 1rem; /* 16px */
 }
+
+
+/* Theme tối - tận dụng tông màu tím/indigo sẵn có */
+:root[data-theme="dark"] {
+    --card-bg: #111827;       /* Nền tối */
+    --input-bg: #1f2937;      /* Nền phụ tối */
+    --text-color: #f9fafb;    /* Chữ / chi tiết trắng */
+    --text-muted: #9ca3af;
+    --border-color: #374151;
+}
+
+
 
 * {
     box-sizing: border-box;

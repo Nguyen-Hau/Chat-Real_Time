@@ -1,0 +1,392 @@
+.sidebar-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+/* ====== Phần Trên: logo & tháo tác Dark/Bright ====== */
+/*
+LOGO
+*/
+.sidebar-header {
+    background: linear-gradient(135deg, #5b21b6 0%, #be83fd 50%, #6c2bd9 150%);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 14px;
+    border-radius: var(--radius-lg) 0 0;
+    padding: 10px 12px;
+}
+
+
+.sidebar-logo {
+    width: 55px;
+    height: 55px;
+    background-image: url('../../../assets/logos/logo.png');
+    background-color: #ffffff !important;
+    background-position: center;
+    background-size: cover;
+    border-radius: 100px;
+    box-shadow: 
+        0 2px 6px rgba(0, 0, 0, 0.2),
+        inset 0px 1px 2px hsla(255, 255, 255, 0.9);
+}
+
+
+/*
+DARK-BRIGHT
+*/
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+    padding: 5px 5px;
+}
+
+.theme-toggle {
+    position: relative;
+    width: 48px;
+    height: 26px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background-color: var(--input-bg);
+    cursor: pointer;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.theme-toggle-thumb {
+    position: absolute;
+    top: 50%;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: var(--text-color);
+    transform: translate(0, -50%);
+    transition: transform 0.25s cubic-bezier(0.34, 1.45, 0.64, 1), background-color 0.25s ease;
+}
+
+
+/*
+Di chuyển công tắc
+*/
+.theme-toggle[aria-checked = "true"] .theme-toggle-thumb {
+    transform: translate(22px, -50%); 
+}
+  
+
+
+/* ======  Phần Giữa: Gửi tin nhắn, Nhóm chat, Bàn bè ====== */
+.sidebar-body {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 10px 8px;
+}
+/* 1. Tạo cuộc trò chuyện*/
+.new-message-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.new-message-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(108, 43, 217, 0.12);
+}
+
+.new-message-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background-color: var(--primary-color);
+    background-image: url('../../../assets/logos/images2.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100%;
+}
+
+.new-message-label {
+    padding-left: 12px;
+}
+
+/* 2. Khối Nhóm Chat - Bạn bè*/
+.sidebar-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4px;
+}
+
+.section-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.icon-create-group, 
+.icon-create-friend {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--radius-sm); /*8px*/
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--text-color);
+}
+
+.icon-create-group:hover, 
+.icon-create-friend:hover {
+    background-color: var(--input-bg);
+    border-color: var(--border-color);
+    color: var(--primary-color);
+}
+
+/* 3. Danh sách hội thoại, bạn bè #group-list # friens-list*/
+.conversation-list {
+    display: flex;
+}
+
+.conversation-item {
+    
+}
+
+.conversation-item:hover {
+    background-color: var(--input-bg);
+}
+
+
+
+/* ======  Phần Cuối: Profile & Menu ====== */ 
+.sidebar-footer {
+    margin-top: auto;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    position: relative;
+    gap: 8px;
+}
+
+.profile-summary {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    padding: 6px 8px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* 1. Cửa sổ Profile */
+.profile-popover {
+    position: absolute;
+    left: 10px;
+    bottom: calc(100% + 8px);
+    width: calc(100% - 20px);
+
+    display: none;
+    flex-direction: column;
+
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+
+    background-color: var(--card-bg);
+    color: var(--text-color);
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+}
+
+.profile-popover.is-open {
+    display: flex;
+}
+
+.avatar-cricle {
+    width: 32px;
+    height: 32px;
+    border-radius: 40%;
+    flex-shrink: 0;
+    background-color: var(--input-bg);
+    background-image: url('../../../assets/logos/images02.png');
+    background-position: center;
+    background-size: cover;
+    border: 1px solid var(--border-color);
+}
+
+/* 2. Thông tin tài khoản*/
+.profile-menu-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 6px;
+}
+
+.profile-menu-infor {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.profile-menu-name {
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.profile-menu-usename,
+.profile-menu-status {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+
+/* 3. Các mục chức năng*/
+.profile-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 10px;
+
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-muted);
+
+    text-align: left;
+    cursor: pointer;
+}
+
+.profile-menu-item:hover {
+    background-color: var(--input-bg);
+}
+
+.menu-item-icon {
+    width: 22px;
+    text-align: center;
+}
+
+/*
+.notification-badge {
+    margin-left: auto;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--primary-color);
+    color: white;
+    font-size: 0.75rem;
+}
+*/
+
+/* Log-out*/
+.logout-item { 
+    color: #ef4444;;
+}
+
+.logout-item:hover {
+    background-color: var(--input-bg);
+}
+
+.profile-menu-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 0 4px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.profile-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.profile-status {
+    font-size: 0.80rem;
+    color: var(--text-status);
+}
+
+/* Đăng xuất */
+.btn-logout {
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-logout:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+    border-color: #ef4444;
+}
+
+/* ======  Phần hoạt động ======*/
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}

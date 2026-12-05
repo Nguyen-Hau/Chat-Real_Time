@@ -36,7 +36,7 @@ app.use(authMiddleware);
 app.use("/api/user", userRouter);
 app.use("/api/friends", friendRoute);
 app.use("/api/messages", messageRouter);
-app.use("/api/conversation", conversationRouter);
+app.use("/api/conversations", conversationRouter);
 
 // private Router
 

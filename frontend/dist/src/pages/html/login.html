@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập / Đăng Ký - Chat Real-Time</title>
+
+  <script type="module" crossorigin src="/assets/login-BxTrF72k.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/auth.service-Jsz0Obkr.js">
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-Dezn_h7o.js">
+  <link rel="stylesheet" crossorigin href="/assets/login-C7h8aV9C.css">
+</head>
+<body>
+    <header class="auth-container">
+        <img src="/assets/rocket-icon-BWsjzkSb.svg" alt="rocket icon">
+        <img src="/assets/laptop-icon-DpTHxTqJ.svg" alt="laptop icon">
+        <!-- FORM ĐĂNG NHẬP-->
+        <form id="signin-form" class="auth-card-tab">
+            <div class="auth-form-content">
+                <div class="auth-header">
+                    <div class="auth-logo"></div>
+                    <h1 id="auth-signin-title">Chào mừng quay lại!</h1>
+                    <p id="auth-signin-subtitle">Đăng nhập vào tài khoản Chat Real-Time của bạn!</p>
+                </div>
+
+                <div class="form-group-left">
+                    <!--Username-->
+                    <div class="form-group">
+                        <label for="signin-username">Tài Khoản hoặc Email</label>
+                        <input type="text" id="signin-username" name="username" placeholder="Nhập Tên Tài Khoản hoặc Email" required>
+                        <small class="form-message"></small>
+                    </div>
+
+                    <!--Password-->
+                    <div class="form-group">
+                        <label for="signin-password">Mật Khẩu</label>
+                        <input type="password" id="signin-password" name="password" placeholder="Nhập Mật Khẩu" autocomplete="current-password" required>
+                        <small class="form-message"></small>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Đăng Nhập</button>
+
+                    <p class="auth-toggle-signin">
+                        Bạn chưa có tài khoản? <a href="#" id="show-to-signup">Đăng ký ngay</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="img-right-signin"></div>
+        </form>
+
+        <!--FORM ĐĂNG KÝ-->
+        <form id="signup-form" class="auth-card-tab hidden">
+            <div class="auth-form-content">
+                <div class="auth-header">
+                    <div class="auth-logo"></div>
+                    <h1 id="auth-signup-title">Tạo tài khoản Chat</h1>
+                    <p id="auth-signup-subtitle">Chào mừng bạn! Đăng ký để bắt đầu!</p>
+                </div>
+
+                <div class="form-group-left">
+                    <!--Full Name-->
+                    <div class="form-fullname">
+                        <div class="sub-group">
+                            <label for="signup-lastname">Họ</label>
+                            <input type="text" id="signup-lastname" name="lastname" placeholder="Nhập Họ" required>
+                            <small class="form-message"></small>
+                        </div>
+
+                        <div class="sub-group">
+                            <label for="signup-firstname">Tên</label>
+                            <input type="text" id="signup-firstname" name="firstname" placeholder="Nhập Tên" required>
+                            <small class="form-message"></small>
+                        </div>
+                    </div>
+
+                    <!--Username-->
+                    <div class="form-group">
+                        <label for="signup-username">Nhập Tên Tài Khoản</label>
+                            <input type="text" id="signup-username" name="username" placeholder="Nhập Tên Tài Khoản" required>
+                        <small class="form-message"></small>
+                    </div>
+
+                    <!--Email-->
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" name="email" placeholder="Nhập Email" required>
+                        <small class="form-message"></small>
+                    </div>
+
+                    <!--Phone-->
+                    <div class="form-group">
+                        <label for="signup-phone">Số Điện Thoại</label>
+                        <input type="tel" id="signup-phone" placeholder="Nhập Số Điện Thoại" required>
+                        <small class="form-message"></small>
+                    </div>
+
+                    <!--Password-->
+                    <div class="form-group">
+                        <label for="signup-password">Mật khẩu</label>
+                        <input type="password" id="signup-password" placeholder="Nhập Mật Khẩu" autocomplete="new-password" required>
+                        <small class="form-message"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password-confirm">Nhập lại Mật khẩu</label>
+                        <input type="password" id="signup-password-confirm" placeholder="Xác Nhận Mật Khẩu" autocomplete="new-password" required>
+                        <small class="form-message"></small>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Đăng Ký</button>
+
+                    <p class="auth-toggle-signup">
+                        Đã có tài khoản? <a href="#" id="show-to-signin">Đăng nhập tại đây</a>
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="img-right-signup"></div>
+        </form>
+    </header>
+
+    <!--Footer Terms-->
+    <footer class="auth-footer">
+        Bằng cách tiếp tục, bạn đồng ý với <a href="#">Điều khoản dịch vụ</a> và <a href="#">Chính sách bảo mật </a> của chúng tôi.
+    </footer>
+
+</body>
+</html>

@@ -24,6 +24,11 @@ Thanh điều hướng
     z-index: 100;
 }
 
+.navbar-conainer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 
 .navbar-img {
     width: 75px;
@@ -35,7 +40,7 @@ Thanh điều hướng
     border-radius: 100px;
     box-shadow: 
         inset 0px -1px 1px hsla(0, 0%, 100%, 0.5),
-        0 4px 6px -1 hsla(0, 0%, 0%, 0.2),
+        0 4px 6px -1px hsla(0, 0%, 0%, 0.2),
         0 2px 4px -2px hsla(0, 0%, 0%, 0.2),
         inset 0px 1px 3px hsla(0, 0%, 0%, 0.1);
 }
