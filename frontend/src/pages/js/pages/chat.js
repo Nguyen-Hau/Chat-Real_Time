@@ -13,11 +13,21 @@ import { initChatBox } from "./chat/chat-box.js";
 import { initChatMenu } from "./chat/chat-menu.js";
 import { initChatModals } from "./chat/chat-modal.js";
 
+import { renderLucideIcons } from "../utils/lucide.js";
+
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Nạp đồng thời 3 file giao diện từ pages-chat/ vào chat.html
-  document.getElementById("slot-chat-menu").innerHTML = chatMenuHtml;
-  document.getElementById("slot-chat-box").innerHTML = chatBoxHtml;
-  document.getElementById("slot-chat-modal").innerHTML = chatModalHtml;
+  const chatMenuSlot = document.getElementById("slot-chat-menu");
+  const chatBoxSlot = document.getElementById("slot-chat-box");
+  const chatModalSlot = document.getElementById("slot-chat-modal");
+
+  chatMenuSlot.innerHTML = chatMenuHtml;
+  chatBoxSlot.innerHTML = chatBoxHtml;
+  chatModalSlot.innerHTML = chatModalHtml;
+
+  renderLucideIcons(chatMenuSlot);
+  renderLucideIcons(chatBoxSlot);
+  renderLucideIcons(chatModalSlot);
 
   // 2. Khởi chạy logic cho từng phân khu sau khi DOM đã nạp xong
   initChatMenu();

@@ -72,8 +72,9 @@ KHỐI SIDEBAR BÊN TRÁI
 
     transition:
         width 0.3s ease,
-        opacity 0.3s ease;
+        opacity 0.25s ease;
 }
+
 
 /*
 KHỐI KHUNG CHAT BÊN PHẢI

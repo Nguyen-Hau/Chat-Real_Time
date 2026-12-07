@@ -1,3 +1,29 @@
+.chatbox-container {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+
+    background-color: var(--bg-gradient);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    overflow: hidden;
+}
+
+.active-chat {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+/* ======== Header ========*/
 .chatbox-header {
     display: flex;
     align-items: center;
@@ -14,33 +40,42 @@
     flex-shrink: 0;
 }
 
-/**/
+
 .header-icon-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    width: 40px;
-    height: 40px;
-    font-size: 22px;
-    
-    color: var(--text-color);
-    background-color: rgb(244, 228, 255);
-    border-radius:  var(--radius-lg);
+    width: 42px;
+    height: 42px;
+
     border: none;
+    border-radius: var(--radius-lg);
+    background: transparent;
+    
+    color: var(--text-muted);
     cursor: pointer;
+
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.header-icon-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.8;
 }
 
 .header-icon-btn:hover {
     background-color: var(--card-bg);
-
+    color: var(--primary-color);
 }
 
-.header-icon-btn:active {
-    transform: scale(0.95);
+#header-icon-btn:hover {
+    color: var(--primary-hover);
+    background: var(--card-bg);
 }
 
-/**/
+/* Avatar*/
 .chat-peer-infor {
     display: flex;
     align-items: center;
@@ -124,6 +159,12 @@
 
 
 /* ======== MÀN HÌNH CHÀO MỪNG ======== */
+.chatbox-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
 
 
 /* ====== KHUNG CHAT =======*/
@@ -138,7 +179,7 @@
     flex-shrink: 0;
 }
 
-/* Form nhập tin nhắn */
+/* 1. Form nhập tin nhắn */
 .input-message {
     display: flex;
     align-items: center;
@@ -163,29 +204,101 @@
     box-shadow: 0 0 0 3px rgba(118, 86, 216, 0.1);
 }
 
-/* Nút đính kèm và Emoji */
+/* 2. Nút đính kèm và Emoji */
 .input-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+
+    font-size: 20px;
+    cursor: pointer;
+    transition: 
+        background-color 0.2 ease,
+        color 0.2s ease;
 }
+
+.input-icon-btn:hover {
+    color: var(--primary-hover);
+    background: rgba(118, 86, 216, 0.1);
+}
+
 
 .input-icon-btn img{
     width: 25px;
     height: 25px;
+    border-radius: 50%;
     object-fit: contain;
 }
 
-/* Ô nhập nội dung */
-chat-text-input {
+/* 3. Ô nhập nội dung */
+#chat-text-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 20px;
+    max-height: 120px;
 
+    padding: 8px 4px;
+
+    color: var(--text-color);
+    background: transparent;
+
+    border: none;
+    outline: none;
+    resize: none;
+
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
-/* Nút gửi tin nhắn */
-.btn-send-gradien{ 
+#chat-text-input::placeholder {
+    color: var(--text-muted);
+}
 
+
+/* 4. Nút gửi tin nhắn */
+.btn-send-gradient { 
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    background: linear-gradient(135deg, #9675ED, #7656D8);
+    border: none;
+    border-radius: 16px;
+
+    cursor: pointer;
+
+    transition: 
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
 }
 
 .btn-send-gradient img{
-    width: 25px;
-    height: 25px;
+    width: 30px;
+    height: 30px;
+    border-radius: 45px;
     object-fit: contain;
+}
+
+.btn-send-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(118, 86, 216, 0.25);
+}
+
+.btn-send-gradient:active {
+    transform: scale(0.95);
 }

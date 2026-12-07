@@ -23,7 +23,7 @@
                 class="header-icon-btn"
                 aria-label="Đóng hoặc mở danh sách hội thoại"
                 title="Đóng/Mở danh sách hội thoại">
-                ◫
+                <i data-lucide="panelLeft"></i>
             </button>
 
             <!---->
@@ -42,31 +42,44 @@
                 </div>
             </div>
 
-            <!---->
+            <!-- Icon-->
             <div class="chat-header-actions">
+                <!-- Search -->
                 <button 
                     type="button"
                     id="btn-search-chat"
                     class="header-icon-btn"
                     title="Tìm kiếm tin nhắn"
-                    aria-label="Tìm kiếm tin nhắn">⌕</button>
+                    aria-label="Tìm kiếm tin nhắn">
+                    <i data-lucide="search"></i></button>
 
+                <!-- Video Call -->
+                <button
+                    type="button"
+                    id="btn-call-chat"
+                    class="header-icon-btn"
+                    title="Call Video"
+                    aria-label="Call Video">
+                    <i data-lucide="video"></i></button>
+
+                <!-- More -->
                 <button
                     type="button"
                     id="btn-chat-more"
                     class="header-icon-btn"
                     title="Tùy chọn cuộc trò chuyện"
-                    aria-label="Tùy chọn cuộc trò chuyện">⋯</button>
+                    aria-label="Tùy chọn cuộc trò chuyện">
+                    <i data-lucide="ellipsis"></i></button>
             </div>
         </header>
 
         <!-- 2. PHẦN GIỮA (BODY): Vùng hiển thị tin nhắn (cuộn độc lập) -->
-<!--        <div id="chat-message-body" class="chatbox-body">
+        <div id="chat-message-body" class="chatbox-body">
             <div class="empty-chat-notice">
                 Chưa có tin nhắn nào trong cuộc trò chuyện này.
             </div>
         </div>
--->
+
         <!-- 3. CUỐI CÙNG (INPUT): Gửi ảnh/file, ô nhập text, Emoji và nút Gửi -->
         <footer class="chatbox-footer">
             <form id="send-message-form" class="input-message">
@@ -74,7 +87,7 @@
                 <label 
                     for="chat-file-input" 
                     class="input-icon-btn" 
-                    title="Gửi ảnh hoặc tệp"></label>
+                    title="Gửi ảnh hoặc tệp">📎</label>
                 <input 
                     type="file" 
                     id="chat-file-input" 
