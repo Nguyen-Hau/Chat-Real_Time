@@ -36,8 +36,31 @@
                     title="Tạo nhóm chat mới" 
                     aria-label="Tạo nhóm chat mới">+</button>
             </div>
-            <div id="group-list" class="conversation-list">
 
+            <!---->
+            <div id="group-list" class="conversation-list">
+                <div class="conversation-row">
+                    <button type="button" class="conversation-item active" data-conversation-id="conv_group_1" data-type="group">
+                        <span class="conversation-avatar">
+                            <img src="/src/assets/avatar/images02.png" alt="Avatar">
+                        </span>
+
+                        <span class="conversation-infor">
+                            <span class="conversation-top">
+                                <span class="conversation-name">Nhóm Khóa Luận K66</span>
+                                <span class="conversation-time">10:30</span>
+                            </span>
+                            <span class="conversation-bottom">
+                                <span class="conversation-preview">Đô: Tối nay họp chốt API nhé</span>
+                                <span class="unread-badge">3</span>
+                            </span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="conversation-more-btn" title="Tùy chọn" aria-label="Tùy chọn cuộc trò chuyện">
+                        <i data-lucide="ellipsis"></i>
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -53,8 +76,35 @@
                     title="Thêm bạn bè"
                     aria-label="Thêm bạn bè">+</button>
             </div>
-            <div id="friend-list" class="conversation-list">
 
+            <!---->
+            <div id="friend-list" class="conversation-list">
+                <div class="conversation-row">
+                    <button type="button" class="conversation-item" data-conversation-id="conv_direct_1" data-user-id="user_2" data-type="dirent">
+                        <!-- Avatar-->
+                        <span class="conversation-avatar">
+                            <img src="/src/assets/avatar/images02.png" alt="Avatar">
+                            <span class="status-indicator online"></span>
+                        </span>
+
+                        <!-- Tên Bạn -->
+                        <span class="conversation-infor">
+                            <span class="conversation-top">
+                                <span class="conversation-name">Trần Thanh Đô</span>
+                                <span class="conversation-time">9:30</span>
+                            </span>
+                            <!-- Content -->
+                            <span class="conversation-bottom">
+                                <span class="conversation-preview">
+                                    Ok bạn, mình đã nhận được file
+                                </span>
+                            </span>
+                        </span >
+                    </button>
+                    <button type="button" class="conversation-more-btn" title="Tùy chọn" aria-label="Tùy chọn cuộc trò chuyện">
+                        <i data-lucide="ellipsis"></i>
+                    </button>
+                </div>
             </div>
         </section>
     </div>

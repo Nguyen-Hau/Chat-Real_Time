@@ -75,10 +75,57 @@
 
         <!-- 2. PHẦN GIỮA (BODY): Vùng hiển thị tin nhắn (cuộn độc lập) -->
         <div id="chat-message-body" class="chatbox-body">
-            <div class="empty-chat-notice">
-                Chưa có tin nhắn nào trong cuộc trò chuyện này.
+            <div class="message-list">
+                <!-- Ngày hội thoại -->
+                <div class="message-date-divider">
+                    <span>Hôm nay</span>
+                </div>
+
+                <!-- Tin nhắn nhận -->
+                <div class="message-row received">
+                    <div class="message-avatar">
+                        <img src="/src/assets/avatar/images02.png" alt="Avatar người gửi">
+                    </div>
+
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            Hello! Mình tên là Trần Thanh Đô
+                        </div>
+                        <span class="message-time">10:30</span>
+                    </div>
+                </div>
+
+                <!-- Tin nhắn gửi -->
+                <div class="message-row sender">
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            Hi! Mình tên là Nguyễn Phúc Hậu
+                        </div>
+
+                        <div class="message-meta">
+                            <span class="message-time">10:31</span>
+                            <span class="message-status">Đã xem</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tin nhắn nhận -->
+                <div class="message-row received">
+                    <div class="message-avatar">
+                        <img src="/src/assets/avatar/images02.png" alt="Avatar người gửi">
+                    </div>
+
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            Wow! Cái tên thật ấn tượng
+                        </div>
+                        <span class="message-time">10:32</span>
+                    </div>
+                </div>
+
             </div>
         </div>
+
 
         <!-- 3. CUỐI CÙNG (INPUT): Gửi ảnh/file, ô nhập text, Emoji và nút Gửi -->
         <footer class="chatbox-footer">

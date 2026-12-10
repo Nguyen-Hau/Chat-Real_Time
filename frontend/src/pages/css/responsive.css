@@ -73,10 +73,6 @@
     .auth-footer {
         text-align: center;
     }
-
-    .message-row {
-        max-width: 84%;
-    }
 }
 
 
@@ -124,6 +120,13 @@
         min-width: 100%;
     }
 
+    .chatbox-body {
+        padding: 20px 16px;
+        gap: 16px;
+    }
 
+    .message-content {
+        max-width: 82%;
+    }
 
 }

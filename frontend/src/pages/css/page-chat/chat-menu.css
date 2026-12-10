@@ -89,27 +89,34 @@ Di chuyển công tắc
 /* ======  Phần Giữa: Gửi tin nhắn, Nhóm chat, Bàn bè ====== */
 .sidebar-body {
     flex: 1;
-    overflow: auto;
+    min-height: 0;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    padding: 10px 8px;
+    gap: 18px;
+    padding: 12px 8px;
 }
 /* 1. Tạo cuộc trò chuyện*/
 .new-message-card {
-    width: 100%;
     display: flex;
     align-items: center;
+    gap: 12px;
+    width: 100%;
     padding: 10px 14px;
-    border-radius: var(--radius-lg);
+
     border: 1px solid var(--border-color);
-    background-color: var(--card-bg);
+    border-radius: var(--radius-lg);
+    background: var(--card-bg);
     color: var(--text-color);
-    font-size: 1rem;
+
+    font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .new-message-card:hover {
@@ -119,19 +126,16 @@ Di chuyển công tắc
 }
 
 .new-message-icon {
+    flex: 0 0 34px;
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    flex-shrink: 0;
-    background-color: var(--primary-color);
-    background-image: url('../../../assets/logos/images2.png');
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 100%;
+    background: var(--primary-color)
+        url('../../../assets/logos/images2.png') center / 100% no-repeat;
 }
 
 .new-message-label {
-    padding-left: 12px;
+    min-width: 0;
 }
 
 /* 2. Khối Nhóm Chat - Bạn bè*/
@@ -145,51 +149,210 @@ Di chuyển công tắc
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 4px;
+    padding: 0 6px;
 }
 
 .section-title {
-    font-size: 0.85rem;
+    margin: 0;
+    font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.07rem;
     color: var(--text-muted);
 }
 
-.icon-create-group, 
+.icon-create-group,
 .icon-create-friend {
-    width: 32px;
-    height: 32px;
-    padding: 0;
     display: inline-flex;
-    justify-content: center;
     align-items: center;
-    border-radius: var(--radius-sm); /*8px*/
+    justify-content: center;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
     border: 1px solid transparent;
-    background-color: transparent;
-    color: var(--text-color);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-muted);
+
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.2s ease;
 }
 
-.icon-create-group:hover, 
+.icon-create-group:hover,
 .icon-create-friend:hover {
-    background-color: var(--input-bg);
     border-color: var(--border-color);
+    background: var(--input-bg);
     color: var(--primary-color);
 }
 
 /* 3. Danh sách hội thoại, bạn bè #group-list # friens-list*/
 .conversation-list {
     display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
 }
 
 .conversation-item {
-    
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    color: var(--text-color);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
 .conversation-item:hover {
-    background-color: var(--input-bg);
+    transform: translateY(-1px);
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(108, 43, 217, 0.12);
+}
+
+.conversation-item.active {
+    background: rgba(110, 61, 194, 0.1);
+}
+
+.conversation-item:focus-visible,
+.conversation-group:focus-visible,
+.conversation-firend:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/*
+Avatar
+*/
+
+.conversation-avatar {
+    width: 40px;
+    height: 40px;
+    position: relative;
+    flex: 0 0 40px;
+}
+
+.conversation-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.status-indicator.online {
+    position: absolute;
+    background-color: var(--text-status);
+    height: 10px;
+    width: 10px;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    border: 2px solid var(--card-bg);
 }
 
 
+/**/
+.conversation-infor {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.conversation-top, 
+.conversation-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.conversation-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-color);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.conversation-time {
+    font-size: 11px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.conversation-row {
+    position: relative;
+    width: 100%;
+}
+
+.conversation-preview {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.conversation-more-btn {
+    position: absolute;
+    right: 8px;
+    bottom: 6px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background: var(--card-bg);
+    color: var(--text-muted);
+    cursor: pointer;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.conversation-more-btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+.conversation-row:hover .conversation-more-btn,
+.conversation-more-btn:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.conversation-more-btn:hover {
+    color: var(--primary-color);
+    background: var(--input-bg);
+}
+
+.unread-badge {
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    min-width: 18px;
+    height: 18px;
+    color: var(--card-bg);
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
 
 /* ======  Phần Cuối: Profile & Menu ====== */ 
 .sidebar-footer {
