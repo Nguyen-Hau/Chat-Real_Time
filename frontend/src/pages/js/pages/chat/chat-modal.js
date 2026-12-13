@@ -1,6 +1,7 @@
 import { userService } from "../../services/user.service.js";
 import { friendService } from "../../services/friend.service.js";
 import { conversationService } from "../../services/conversation.service.js";
+import { uploadService } from "../../axios.js";
 
 const DEFAULT_AVATAR = "/src/assets/avatar/images02.png";
 
@@ -54,29 +55,6 @@ function setupTabs(container) {
       });
       tabPanels.forEach((p) => p.classList.toggle("hidden", p.id !== targetId));
     });
-  });
-}
-
-function imageToBase64(file, maxSize = 256) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error("Không đọc được file ảnh"));
-    reader.onload = () => {
-      const img = new Image();
-      img.onerror = () => reject(new Error("File ảnh không hợp lệ"));
-      img.onload = () => {
-        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-        canvas
-          .getContext("2d")
-          .drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL("image/jpeg", 0.8));
-      };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
   });
 }
 
@@ -481,24 +459,21 @@ function initProfileModal({ getUser, setUser }) {
     }
 
     try {
-      const base64Avatar = await imageToBase64(file);
-      const pfImg = document.getElementById("pf-img");
-      if (pfImg) pfImg.src = base64Avatar;
+      const uploaded = await uploadService.uploadFile(file, "avatars");
 
-      const me = await getUser();
-      const res = await userService.updateProfile({
-        displayName:
-          document.getElementById("pf-display")?.value.trim() ||
-          me?.displayName ||
-          me?.username,
-        phone:
-          document.getElementById("pf-phone")?.value.trim() || me?.phone || "",
-        bio:
-          document.getElementById("pf-bio-input")?.value.trim() ||
-          me?.bio ||
-          "",
-        avatarUrl: base64Avatar,
-      });
+      const pfImg = document.getElementById("pf-img");
+      if (pfImg) pfImg.src = uploaded.url;
+
+      const res = await userService.updateAvatar(
+        uploaded.url,
+        uploaded.publicId,
+      );
+
+      if (res.data?.user) {
+        setUser(res.data.user);
+        document.dispatchEvent(new CustomEvent("chat:refresh-menu"));
+      }
+      alert("Đổi ảnh đại diện thành công!");
 
       if (res.data?.user) {
         setUser(res.data.user);
@@ -552,6 +527,8 @@ function initInfoModal({ getUser, closeAll }) {
   const btnDeleteChat = document.getElementById("btn-delete-chat");
   const btnLeaveGroup = document.getElementById("btn-leave-group");
   const btnUnfriend = document.getElementById("btn-unfriend");
+  const avatarEditBtn = document.getElementById("info-avatar-edit");
+  const avatarFileInput = document.getElementById("info-avatar-file");
 
   setupTabs(modal);
 
@@ -605,6 +582,37 @@ function initInfoModal({ getUser, closeAll }) {
     }
   });
 
+  avatarFileInput?.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file || !currentConvId) return;
+    if (!file.type.startsWith("image/")) {
+      avatarFileInput.value = "";
+      return alert("Vui lòng chọn tệp hình ảnh!");
+    }
+
+    try {
+      const uploaded = await uploadService.uploadFile(file, "avatars");
+      const res = await conversationService.updateGroupAvatar(
+        currentConvId,
+        uploaded.url,
+        uploaded.publicId,
+      );
+      const newUrl = res.data?.groupIMG || uploaded.url;
+      if (imgEl) imgEl.src = newUrl;
+      document.dispatchEvent(
+        new CustomEvent("chat:group-avatar-updated", {
+          detail: { conversationId: currentConvId, groupIMG: newUrl },
+        }),
+      );
+      document.dispatchEvent(new CustomEvent("chat:refresh-menu"));
+      alert("Đổi ảnh nhóm thành công!");
+    } catch (error) {
+      alert(error.response?.data?.message || "Đổi ảnh nhóm thất bại!");
+    } finally {
+      avatarFileInput.value = "";
+    }
+  });
+
   return async function open(activeChat) {
     if (!modal || !activeChat) return;
     currentConvId = activeChat.conversationId || null;
@@ -616,6 +624,7 @@ function initInfoModal({ getUser, closeAll }) {
     nameEl.textContent = activeChat.name || "Cuộc trò chuyện";
     subEl.textContent = isGroup ? "Đang tải..." : "Trò chuyện 1-1";
 
+    avatarEditBtn?.classList.toggle("hidden", !isGroup);
     directBox?.classList.toggle("hidden", isGroup);
     groupBox?.classList.toggle("hidden", !isGroup);
     modal.classList.remove("hidden");

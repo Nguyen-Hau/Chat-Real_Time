@@ -1,6 +1,7 @@
 import User from "../models/user.Model.js";
 import Friend from "../models/friend.Model.js";
 import FriendRequest from "../models/friendRequest.Model.js";
+import { io } from "../utils/socket.js";
 
 // Xử lý gửi(add) lời mời
 export const addFriend = async (req, res) => {
@@ -53,6 +54,16 @@ export const addFriend = async (req, res) => {
 
     // lưu lời mời
     const saveRequest = await FriendRequest.create({ from, to, message });
+    io.to(String(to)).emit("friend-request", {
+      requestId: saveRequest._id,
+      from: {
+        _id: req.user._id,
+        username: req.user.username,
+        displayName: req.user.displayName,
+        avatarUrl: req.user.avatarUrl,
+      },
+    });
+
     // Thông báo gửi lời mời thành công
     return res.status(200).json({
       message: "Gửi lời mời thành công!",
@@ -99,6 +110,13 @@ export const acceptFriendRequest = async (req, res) => {
     const from = await User.findById(request.from)
       .select("_id displayName avatarUrl")
       .lean();
+
+    io.to(String(request.from)).emit("friend-accepted", {
+      byUser: {
+        _id: req.user._id,
+        displayName: req.user.displayName,
+      },
+    });
 
     return res.status(200).json({
       message: "Chấp nhận lời mời kết bạn thành công!",

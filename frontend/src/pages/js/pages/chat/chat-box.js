@@ -2,6 +2,8 @@ import { conversationService } from "../../services/conversation.service.js";
 import { messageService } from "../../services/message.service.js";
 import { userService } from "../../services/user.service.js";
 import { initEmojiPicker } from "../../utils/emoji.js";
+import { emitTyping, emitStopTyping } from "../../utils/socket.js";
+import { uploadService } from "../../axios.js";
 
 const DEFAULT_AVATAR = "/src/assets/avatar/images02.png";
 
@@ -291,6 +293,7 @@ export async function initChatBox() {
       userId: detail.userId || null,
       type: detail.type || "direct",
       name: detail.name || "Cuộc trò chuyện",
+      participantIds: detail.participantIds || [],
       avatar: detail.avatar || DEFAULT_AVATAR,
     };
 
@@ -310,6 +313,12 @@ export async function initChatBox() {
         activeChat.conversationId,
       );
       renderMessages(res.data?.message || []);
+      conversationService
+        .markAsSeen(activeChat.conversationId)
+        .then(() =>
+          document.dispatchEvent(new CustomEvent("chat:refresh-menu")),
+        )
+        .catch(() => {});
     } catch (error) {
       console.error("Lỗi khi tải tin nhắn:", error);
       showNotice("Không thể tải tin nhắn.");
@@ -330,14 +339,6 @@ export async function initChatBox() {
   });
 
   const fileInput = document.getElementById("chat-file-input");
-
-  const readFileAsBase64 = (file) =>
-    new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = () => reject(new Error("Không đọc được tệp!"));
-      reader.readAsDataURL(file);
-    });
 
   const sendPayload = async (payload) => {
     if (!activeChat) {
@@ -384,10 +385,10 @@ export async function initChatBox() {
     }
 
     try {
-      const base64 = await readFileAsBase64(file);
+      const uploaded = await uploadService.uploadFile(file, "messages");
       const payload = file.type.startsWith("image/")
-        ? { imgUrl: base64 }
-        : { fileUrl: base64, fileName: file.name };
+        ? { imgUrl: uploaded.url }
+        : { fileUrl: uploaded.url, fileName: file.name };
 
       await sendPayload(payload);
     } catch (error) {
@@ -428,6 +429,7 @@ export async function initChatBox() {
   // Nhận tin nhắn real-time từ Socket.IO
   document.addEventListener("socket:new-message", (e) => {
     const { conversationId, message } = e.detail || {};
+    conversationService.markAsSeen(conversationId).catch(() => {});
     if (!message) return;
 
     if (
@@ -500,5 +502,73 @@ export async function initChatBox() {
     }
     document.dispatchEvent(new CustomEvent("chat:refresh-menu"));
   });
+  const typingEl = document.getElementById("typing-indicator");
+  let typingTimer = null;
+
+  textInput?.addEventListener("input", () => {
+    if (!activeChat?.conversationId || !activeChat.participantIds?.length)
+      return;
+    emitTyping(activeChat.conversationId, activeChat.participantIds);
+    clearTimeout(typingTimer);
+    typingTimer = setTimeout(() => {
+      emitStopTyping(activeChat.conversationId, activeChat.participantIds);
+    }, 1500);
+  });
+
+  document.addEventListener("socket:typing", (e) => {
+    if (
+      activeChat &&
+      String(e.detail?.conversationId) === String(activeChat.conversationId)
+    ) {
+      typingEl?.classList.remove("hidden");
+      scrollToBottom();
+    }
+  });
+
+  document.addEventListener("socket:stop-typing", (e) => {
+    if (
+      activeChat &&
+      String(e.detail?.conversationId) === String(activeChat.conversationId)
+    ) {
+      typingEl?.classList.add("hidden");
+    }
+  });
+
+  document.addEventListener("socket:conversation-seen", (e) => {
+    if (
+      !activeChat ||
+      String(e.detail?.conversationId) !== String(activeChat.conversationId)
+    )
+      return;
+    const lastMeta = messageListEl?.querySelector(
+      ".message-row.sender:last-of-type .message-meta",
+    );
+    if (lastMeta && !lastMeta.querySelector(".message-status")) {
+      const status = document.createElement("span");
+      status.className = "message-status";
+      status.textContent = "Đã xem";
+      lastMeta.appendChild(status);
+    }
+  });
+
+  const handleGroupAvatarUpdate = (e) => {
+    const { conversationId, groupIMG } = e.detail || {};
+    if (!groupIMG) return;
+    if (
+      activeChat &&
+      String(activeChat.conversationId) === String(conversationId)
+    ) {
+      activeChat.avatar = groupIMG;
+      if (peerAvatarEl) peerAvatarEl.src = groupIMG;
+    }
+    if (e.type === "socket:group-avatar-updated") {
+      document.dispatchEvent(new CustomEvent("chat:refresh-menu"));
+    }
+  };
+  document.addEventListener("chat:group-avatar-updated", handleGroupAvatarUpdate);
+  document.addEventListener(
+    "socket:group-avatar-updated",
+    handleGroupAvatarUpdate,
+  );
   await ensureCurrentUser();
 }

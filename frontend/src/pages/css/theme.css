@@ -68,6 +68,11 @@ table {
 
     --input-bg: #f9fafb;
 
+    --msg-received-bg: #F2F3F7;
+    --msg-received-text: #1f2937;
+    --msg-sender-bg: linear-gradient(135deg, #5B8FD9, #4A7EC7);
+    --msg-sender-text: #ffffff;
+
     --radius-lg: 16px;
     --radius-sm: 8px;
 
@@ -106,6 +111,11 @@ table {
     --text-color: #f9fafb;    /* Chữ / chi tiết trắng */
     --text-muted: #9ca3af;
     --border-color: #374151;
+
+    --msg-received-bg: #1f2937;
+    --msg-received-text: #f9fafb;
+    --msg-sender-bg: linear-gradient(135deg, #4A7EC7, #3B6BB0);
+    --msg-sender-text: #ffffff;
 }
 
 

@@ -1,5 +1,7 @@
 import Conversation from "../models/conversation.Model.js";
 import Message from "../models/message.Model.js";
+import { io } from "../utils/socket.js";
+import cloudinary from "../utils/cloudinary.js";
 
 import { softDeleteOne } from "../utils/conversationHelper.js";
 
@@ -24,9 +26,9 @@ export const createConversation = async (req, res) => {
 
     let conversation;
 
-    // Trường hợp 1
-    if (!type === "direct") {
-      const participantId = memberIds;
+    //
+    if (type === "direct") {
+      const participantId = memberIds[0];
 
       conversation = await Conversation.findOne({
         type: "direct",
@@ -223,6 +225,101 @@ export const getMessage = async (req, res) => {
     return res.status(200).json({ message, nextCursor });
   } catch (error) {
     console.error("Lỗi khi tạo conversation", error);
+    return res.status(500).json({ message: "Lỗi hệ thống: " + error.message });
+  }
+};
+
+// Đánh dấu đã đọc cuộc trò chuyện (reset unreadCounts & cập nhật seenBy)
+export const markAsSeen = async (req, res) => {
+  try {
+    const { conversationId } = req.params;
+    const userId = req.user._id;
+
+    const conv = await Conversation.findOne({
+      _id: conversationId,
+      "participants.userId": userId,
+    });
+    if (!conv) {
+      return res
+        .status(404)
+        .json({ message: "Không tìm thấy cuộc trò chuyện!" });
+    }
+
+    conv.unreadCounts.set(userId.toString(), 0);
+    const alreadySeen = conv.seenBy.some(
+      (id) => id.toString() === userId.toString(),
+    );
+    if (!alreadySeen) {
+      conv.seenBy.push(userId);
+    }
+    await conv.save();
+
+    // Báo cho các thành viên khác biết người này đã xem
+    conv.participants.forEach((p) => {
+      const memberId = p.userId.toString();
+      if (memberId !== userId.toString()) {
+        io.to(memberId).emit("conversation-seen", {
+          conversationId: conv._id.toString(),
+          seenByUserId: userId.toString(),
+        });
+      }
+    });
+
+    return res.status(200).json({ message: "Đã đánh dấu đã đọc!" });
+  } catch (error) {
+    return res.status(500).json({ message: "Lỗi hệ thống: " + error.message });
+  }
+};
+
+// Đổi ảnh đại diện nhóm
+export const updateGroupAvatar = async (req, res) => {
+  try {
+    const { conversationId } = req.params;
+    const { groupIMG, groupAvatarId } = req.body;
+    const userId = req.user._id;
+
+    if (!groupIMG || !groupIMG.startsWith("http")) {
+      return res.status(400).json({ message: "Link ảnh nhóm không hợp lệ!" });
+    }
+
+    const conv = await Conversation.findOne({
+      _id: conversationId,
+      type: "group",
+      "participants.userId": userId,
+    });
+    if (!conv) {
+      return res.status(404).json({ message: "Không tìm thấy nhóm chat!" });
+    }
+
+    if (
+      conv.group?.groupAvatarId &&
+      conv.group.groupAvatarId !== groupAvatarId
+    ) {
+      await cloudinary.uploader
+        .destroy(conv.group.groupAvatarId)
+        .catch(() => {});
+    }
+
+    conv.group.groupIMG = groupIMG;
+    conv.group.groupAvatarId = groupAvatarId || "";
+    await conv.save();
+
+    conv.participants.forEach((p) => {
+      const memberId = p.userId.toString();
+      if (memberId !== userId.toString()) {
+        io.to(memberId).emit("group-avatar-updated", {
+          conversationId: conv._id.toString(),
+          groupIMG,
+        });
+      }
+    });
+
+    return res.status(200).json({
+      message: "Đổi ảnh nhóm thành công!",
+      groupIMG,
+    });
+  } catch (error) {
+    console.error("Lỗi khi đổi ảnh nhóm:", error);
     return res.status(500).json({ message: "Lỗi hệ thống: " + error.message });
   }
 };

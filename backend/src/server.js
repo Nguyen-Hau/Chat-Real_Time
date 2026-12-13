@@ -3,6 +3,7 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import { v2 as cloudinary } from "cloudinary";
 
 // Connect Database
 import { connectionDB } from "./config/mongodb.js";
@@ -18,6 +19,12 @@ import messageRouter from "./routers/message.Router.js";
 import conversationRouter from "./routers/conversation.Routes.js";
 
 dotenv.config();
+
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
 
 // Cấu hình Middleware
 // Cấu hình Middleware
@@ -35,7 +42,7 @@ app.use(
   }),
 );
 
-app.use(express.json({ limit: "5mb" }));
+app.use(express.json());
 app.use(cookieParser());
 
 // Public Router

@@ -34,6 +34,9 @@ const groupSchema = new mongoose.Schema(
     groupIMG: {
       type: String,
     },
+    groupAvatarId: {
+      type: String,
+    },
     groupInfor: {
       type: String,
     },

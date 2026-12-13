@@ -5,6 +5,8 @@ import {
   getConversations,
   getMessage,
   removeConversation,
+  markAsSeen,
+  updateGroupAvatar,
 } from "../controllers/conversation.Controller.js";
 
 const router = express.Router();
@@ -18,5 +20,9 @@ router.get("/", getConversations);
 router.delete("/:conversationId", removeConversation);
 // Lấy toàn bộ tin nhắn trong cuộc hội thoại
 router.post("/:conversationId/message", getMessage);
+// Đánh dấu đã đọc cuộc trò chuyện
+router.post("/:conversationId/seen", markAsSeen);
+// Đổi ảnh đại diện nhóm
+router.put("/:conversationId/avatar", updateGroupAvatar);
 
 export default router;

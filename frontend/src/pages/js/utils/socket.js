@@ -45,6 +45,21 @@ export function connectSocket() {
     );
   });
 
+  [
+    "typing",
+    "stop-typing",
+    "conversation-seen",
+    "friend-request",
+    "friend-accepted",
+    "group-avatar-updated",
+  ].forEach((eventName) => {
+    socket.on(eventName, (data) => {
+      document.dispatchEvent(
+        new CustomEvent(`socket:${eventName}`, { detail: data }),
+      );
+    });
+  });
+
   return socket;
 }
 
@@ -57,4 +72,13 @@ export function disconnectSocket() {
 
 export function getSocket() {
   return socket;
+}
+
+//gửi trạng thái soạn tin:
+export function emitTyping(conversationId, recipientIds) {
+  socket?.emit("typing", { conversationId, recipientIds });
+}
+
+export function emitStopTyping(conversationId, recipientIds) {
+  socket?.emit("stop-typing", { conversationId, recipientIds });
 }

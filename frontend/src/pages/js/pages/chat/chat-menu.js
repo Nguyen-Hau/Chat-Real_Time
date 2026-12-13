@@ -281,6 +281,7 @@ export async function initChatMenu() {
     btn.dataset.conversationId = item.conversationId || "";
     btn.dataset.userId = item.userId || "";
     btn.dataset.type = item.type;
+    btn.dataset.participantIds = (item.participantIds || []).join(",");
     moreBtn.dataset.conversationId = item.conversationId || "";
 
     const img = row.querySelector(".conversation-avatar img");
@@ -348,6 +349,7 @@ export async function initChatMenu() {
             conversationId: conv._id,
             type: "group",
             name: conv.group?.name || "Nhóm chưa đặt tên",
+            participantIds: (conv.participants || []).map((p) => p._id),
             avatar: conv.group?.groupIMG || DEFAULT_AVATAR,
             preview: lastMsg?.content
               ? `${prefix}${lastMsg.content}`
@@ -372,6 +374,7 @@ export async function initChatMenu() {
           userId: friend?._id || "",
           type: "direct",
           name: friend?.displayName || friend?.username || "Người dùng",
+          participantIds: friend?._id ? [friend._id] : [],
           avatar: friend?.avatarUrl || DEFAULT_AVATAR,
           preview: lastMsg?.content || "Bắt đầu cuộc trò chuyện",
           time: formatTime(lastMsg?.createdAt || conv?.lastMessageAt),
@@ -424,13 +427,16 @@ export async function initChatMenu() {
       .forEach((el) => el.classList.remove("active"));
     itemBtn.classList.add("active");
     activeConversationId = itemBtn.dataset.conversationId || null;
-
+    const participantIds = (itemBtn.dataset.participantIds || "")
+      .split(",")
+      .filter(Boolean);
     document.dispatchEvent(
       new CustomEvent("chat:select-conversation", {
         detail: {
           conversationId: itemBtn.dataset.conversationId || null,
           userId: itemBtn.dataset.userId || null,
           type: itemBtn.dataset.type,
+          participantIds,
           name: itemBtn.querySelector(".conversation-name")?.textContent || "",
           avatar:
             itemBtn.querySelector("img")?.getAttribute("src") || DEFAULT_AVATAR,
@@ -474,6 +480,26 @@ export async function initChatMenu() {
         if (!dot || !uid) return;
         dot.classList.toggle("hidden", !onlineUserIds.has(String(uid)));
       });
+  });
+  const btnNotifications = document.getElementById("btn-notifications");
+  // Nhận lời mời kết bạn real-time
+  document.addEventListener("socket:friend-request", (e) => {
+    const fromName =
+      e.detail?.from?.displayName || e.detail?.from?.username || "Ai đó";
+    if (btnNotifications) {
+      btnNotifications.innerHTML = `<span class="menu-item-icon">🔔</span><span>Thông báo (Mới)</span>`;
+    }
+    console.log(`${fromName} đã gửi lời mời kết bạn!`);
+  });
+
+  // Khi mở modal thông báo thì trả lại chữ bình thường
+  btnNotifications?.addEventListener("click", () => {
+    btnNotifications.innerHTML = `<span class="menu-item-icon">🔔</span><span>Thông báo</span>`;
+  });
+
+  // Khi lời mời kết bạn được chấp nhận -> tự cập nhật danh sách bạn bè
+  document.addEventListener("socket:friend-accepted", () => {
+    loadSidebarData();
   });
 
   await loadSidebarData();

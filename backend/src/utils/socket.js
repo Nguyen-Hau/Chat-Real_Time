@@ -46,6 +46,24 @@ io.on("connection", async (socket) => {
   onlineUser.get(userId).add(socket.id);
   io.emit("online-users", Array.from(onlineUser.keys()));
 
+  // Báo đang soạn tin
+  socket.on("typing", ({ conversationId, recipientIds = [] }) => {
+    recipientIds.forEach((id) => {
+      if (String(id) !== userId) {
+        io.to(String(id)).emit("typing", { conversationId, userId });
+      }
+    });
+  });
+
+  // ngừng soạn tin tới các thành viên còn lại
+  socket.on("stop-typing", ({ conversationId, recipientIds = [] }) => {
+    recipientIds.forEach((id) => {
+      if (String(id) !== userId) {
+        io.to(String(id)).emit("stop-typing", { conversationId, userId });
+      }
+    });
+  });
+
   // Ngắt kết nối
   socket.on("disconnect", () => {
     console.log(`socket disconnect: ${socket.id} (user: ${userId})`);

@@ -1,4 +1,5 @@
 import User from "../models/user.Model.js";
+import cloudinary from "../utils/cloudinary.js";
 import { comparePassword, hashPassword } from "../utils/bcrypt.js";
 
 // Get getfile
@@ -34,11 +35,11 @@ export const idUser = async (req, res) => {
   }
 };
 
-// Xóa người dùng
+// Sửa Người dùng
 export const updateProfile = async (req, res) => {
   try {
     const userId = req.user._id;
-    const { displayName, phone, bio, avatarUrl } = req.body;
+    const { displayName, phone, bio } = req.body;
 
     if (!displayName || !displayName.trim()) {
       return res.status(400).json({
@@ -52,23 +53,18 @@ export const updateProfile = async (req, res) => {
       });
     }
 
-    const updateData = {
-      displayName: displayName.trim(),
-      phone: phone ? phone.trim() : "",
-      bio: bio ? bio.trim() : "",
-    };
-
-    if (
-      typeof avatarUrl === "string" &&
-      (avatarUrl.startsWith("data:image/") || avatarUrl.startsWith("http"))
-    ) {
-      updateData.avatarUrl = avatarUrl;
-    }
-
-    const updateUser = await User.findByIdAndUpdate(userId, updateData, {
-      returnDocument: "after",
-      runValidators: true,
-    }).select("-password");
+    const updateUser = await User.findByIdAndUpdate(
+      userId,
+      {
+        displayName: displayName.trim(),
+        phone: phone ? phone.trim() : "",
+        bio: bio ? bio.trim() : "",
+      },
+      {
+        returnDocument: "after",
+        runValidators: true,
+      },
+    ).select("-password");
 
     if (!updateUser) {
       return res.status(400).json({ message: "Không tìm thấy người dùng!" });
@@ -86,7 +82,44 @@ export const updateProfile = async (req, res) => {
   }
 };
 
-// Sửa Người dùng
+export const updateAvatar = async (req, res) => {
+  try {
+    const userId = req.user._id;
+    const { avatarUrl, avatar } = req.body;
+
+    if (!avatarUrl || !avatarUrl.startsWith("http")) {
+      return res.status(400).json({ message: "Link ảnh không hợp lệ!" });
+    }
+
+    const currentUser = await User.findById(userId);
+    if (!currentUser) {
+      return res.status(404).json({ message: "Không tìm thấy người dùng!" });
+    }
+
+    if (currentUser.avatar && currentUser.avatar !== avatar) {
+      await cloudinary.uploader.destroy(currentUser.avatar).catch(() => {});
+    }
+
+    currentUser.avatarUrl = avatarUrl;
+    currentUser.avatar = avatar || "";
+    await currentUser.save();
+
+    const userObj = currentUser.toObject();
+    delete userObj.password;
+
+    return res.status(200).json({
+      message: "Cập nhật ảnh đại diện thành công!",
+      user: userObj,
+    });
+  } catch (error) {
+    console.error("Lỗi khi cập nhật Avatar: ", error);
+    return res.status(500).json({
+      message: "Lỗi cập nhật Avatar: " + error.message,
+    });
+  }
+};
+
+// Xóa người dùng
 export const deleteUser = async (req, res) => {};
 
 // Đổi mật khẩu

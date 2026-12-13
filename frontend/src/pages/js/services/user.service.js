@@ -13,6 +13,9 @@ export const userService = {
   updateProfile: async (data) => {
     return await apiClient.put("/user/profile", data);
   },
+  updateAvatar: async (avatarUrl, avatar) => {
+    return await apiClient.put("/user/avatar", { avatarUrl, avatar });
+  },
   changePassword: async (currentPassword, newPassword) => {
     return await apiClient.put("/user/change-password", {
       currentPassword,

@@ -205,22 +205,25 @@ Di chuyển công tắc
     gap: 10px;
     width: 100%;
     padding: 8px 10px;
+    background: var(--card-bg);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
     color: var(--text-color);
     text-align: left;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .conversation-item:hover {
     transform: translateY(-1px);
+    background: var(--input-bg);
     border-color: var(--primary-color);
-    box-shadow: 0 4px 12px rgba(108, 43, 217, 0.12);
+    box-shadow: 0 4px 12px rgba(74, 126, 199, 0.15);
 }
 
 .conversation-item.active {
     background: rgba(141, 185, 240, 0.25);
+    border-color: var(--primary-color);
 }
 
 .conversation-item:focus-visible,

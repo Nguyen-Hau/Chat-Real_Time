@@ -23,4 +23,15 @@ export const conversationService = {
   getMessages: async (conversationId) => {
     return await apiClient.post(`/conversations/${conversationId}/message`);
   },
+  /** đánh dấu đã đọc */
+  markAsSeen: async (conversationId) => {
+    return await apiClient.post(`/conversations/${conversationId}/seen`);
+  },
+  /** đổi ảnh đại diện nhóm */
+  updateGroupAvatar: async (conversationId, groupIMG, groupAvatarId) => {
+    return await apiClient.put(`/conversations/${conversationId}/avatar`, {
+      groupIMG,
+      groupAvatarId,
+    });
+  },
 };

@@ -302,6 +302,14 @@ Tìm kiếm tin nhắn trong khung chat
     min-height: 100%;
     gap: 16px;
 }
+
+.typing-indicator {
+    padding: 6px 12px 0;
+    font-size: 12px;
+    font-style: italic;
+    color: var(--text-muted);
+}
+
 /*
 Date Divider
 */
@@ -378,16 +386,20 @@ Message Content
     white-space: pre-wrap;
 }
 
+.message-bubble a {
+    color: inherit;
+}
+
 .received .message-bubble {
-    color: var(--text-color);
-    background: #F2F3F7;
+    color: var(--msg-received-text);
+    background: var(--msg-received-bg);
     border-radius: 18px 18px 18px 5px;
 }
 
 .sender .message-bubble {
-    color: var(--card-bg);
+    color: var(--msg-sender-text);
     border-radius: 18px 18px 5px 18px;
-    background: linear-gradient(135deg, #8DB9F0, #5B8FD9);
+    background: var(--msg-sender-bg);
 }
 
 

@@ -31,6 +31,10 @@ apiClient.interceptors.request.use(
       config.headers.Authorization = `Bearer ${token}`;
     }
 
+    if (config.data instanceof FormData) {
+      delete config.headers["Content-Type"];
+    }
+
     return config;
   },
   (error) => Promise.reject(error),
@@ -99,5 +103,15 @@ apiClient.interceptors.response.use(
     }
   },
 );
+
+export const uploadService = {
+  uploadFile: async (file, folder = "messages") => {
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("folder", folder);
+    const res = await apiClient.post("/user/upload", formData);
+    return res.data; // { url, publicId, resourceType }
+  },
+};
 
 export default apiClient;
