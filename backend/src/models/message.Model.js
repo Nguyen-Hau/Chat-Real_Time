@@ -20,6 +20,16 @@ export const messageSchema = new mongoose.Schema(
     imgUrl: {
       type: String,
     },
+    fileUrl: {
+      type: String,
+    },
+    fileName: {
+      type: String,
+    },
+    isDeleted: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
     timestamps: true,

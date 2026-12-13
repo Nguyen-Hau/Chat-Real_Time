@@ -44,9 +44,9 @@ table {
 }
 
 :root {
-    --primary-color: #6e3dc2;       /* Màu tím chủ đạo */
-    --primary-hover: #5b21b6;       /* Màu tím đậm hơn khi hover button */
-    --bg-gradient: linear-gradient(135deg, #f3f0ff 0%, #e0e7ff 100%);
+    --primary-color: #4A7EC7;       /* Xanh chủ đạo hài hòa với #8DB9F0 */
+    --primary-hover: #3B6BB0;       /* Xanh đậm hơn khi hover */
+    --bg-gradient: linear-gradient(135deg, #E9E8F8 0%, #D9E8FB 100%);
     --card-bg: #ffffff;
     --text-color: #1f2937;
     --text-muted: #6b7280;

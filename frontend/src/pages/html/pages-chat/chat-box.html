@@ -1,19 +1,24 @@
 <div class="chatbox-container">
     <!-- MÀN HÌNH CHÀO MỪNG KHI CHƯA CHỌN CUỘC TRÒ CHUYỆN -->
-<!--     <div id="chat-welcome" class="welcome">
+    <div id="chat-welcome" class="welcome">
         <button
             type="button"
-            id="btn-toggle-sidebar"
-            class="btn-toggle-sidebar"
-            role="Đóng/Mở Menu"
-            title="Đóng/Mở Menu"> ◫ </button>
-        <div class="welcome-circle"></div>
-        <h2>Chào mừng bạn đến với Ứng Dụng Web Chat</h2>
-        <p>Chọn một cuộc hội thoại để bắt đầu chat!</p>
-     </div>
--->
+            id="btn-toggle-sidebar-welcome"
+            class="header-icon-btn welcome-toggle-btn"
+            aria-label="Đóng hoặc mở danh sách hội thoại"
+            title="Đóng/Mở danh sách hội thoại">
+            <i data-lucide="panelLeft"></i>
+        </button>
+
+        <div class="welcome-circle">
+            <img src="/src/assets/logos/logo.png" alt="Moji Chat">
+        </div>
+        <h2>Chào mừng bạn đến với Moji Chat</h2>
+        <p>Chọn một nhóm chat hoặc bạn bè ở thanh bên để bắt đầu trò chuyện!</p>
+    </div>
+
     <!-- KHUNG CHAT HOẠT ĐỘNG -->
-    <div id="chat-active" class="active-chat">
+    <div id="chat-active" class="active-chat hidden">
         <!-- 1. TRÊN CÙNG (HEADER): Header người nhận / nhóm -->
         <header class="chatbox-header">
             <!---->
@@ -72,56 +77,15 @@
                     <i data-lucide="ellipsis"></i></button>
             </div>
         </header>
+        <div id="chat-search-bar" class="chat-search-bar hidden">
+            <input type="text" id="chat-search-input" placeholder="Tìm nội dung tin nhắn...">
+            <span id="chat-search-count" class="search-count"></span>
+            <button type="button" id="btn-close-search" class="btn-close-search" aria-label="Đóng tìm kiếm">&times;</button>
+        </div>
 
         <!-- 2. PHẦN GIỮA (BODY): Vùng hiển thị tin nhắn (cuộn độc lập) -->
         <div id="chat-message-body" class="chatbox-body">
             <div class="message-list">
-                <!-- Ngày hội thoại -->
-                <div class="message-date-divider">
-                    <span>Hôm nay</span>
-                </div>
-
-                <!-- Tin nhắn nhận -->
-                <div class="message-row received">
-                    <div class="message-avatar">
-                        <img src="/src/assets/avatar/images02.png" alt="Avatar người gửi">
-                    </div>
-
-                    <div class="message-content">
-                        <div class="message-bubble">
-                            Hello! Mình tên là Trần Thanh Đô
-                        </div>
-                        <span class="message-time">10:30</span>
-                    </div>
-                </div>
-
-                <!-- Tin nhắn gửi -->
-                <div class="message-row sender">
-                    <div class="message-content">
-                        <div class="message-bubble">
-                            Hi! Mình tên là Nguyễn Phúc Hậu
-                        </div>
-
-                        <div class="message-meta">
-                            <span class="message-time">10:31</span>
-                            <span class="message-status">Đã xem</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tin nhắn nhận -->
-                <div class="message-row received">
-                    <div class="message-avatar">
-                        <img src="/src/assets/avatar/images02.png" alt="Avatar người gửi">
-                    </div>
-
-                    <div class="message-content">
-                        <div class="message-bubble">
-                            Wow! Cái tên thật ấn tượng
-                        </div>
-                        <span class="message-time">10:32</span>
-                    </div>
-                </div>
 
             </div>
         </div>
@@ -129,6 +93,7 @@
 
         <!-- 3. CUỐI CÙNG (INPUT): Gửi ảnh/file, ô nhập text, Emoji và nút Gửi -->
         <footer class="chatbox-footer">
+            <div id="emoji-picker-box" class="emoji-picker-box hidden"></div>
             <form id="send-message-form" class="input-message">
                 <!-- Đính kèm tệp -->
                 <label 

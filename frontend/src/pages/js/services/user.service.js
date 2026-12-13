@@ -1,4 +1,5 @@
 import apiClient from "../axios.js";
+
 export const userService = {
   getProfile: async () => {
     return await apiClient.get("/user/profile");
@@ -8,5 +9,14 @@ export const userService = {
   },
   getUserId: async () => {
     return await apiClient.delete("/user/:id");
+  },
+  updateProfile: async (data) => {
+    return await apiClient.put("/user/profile", data);
+  },
+  changePassword: async (currentPassword, newPassword) => {
+    return await apiClient.put("/user/change-password", {
+      currentPassword,
+      newPassword,
+    });
   },
 };

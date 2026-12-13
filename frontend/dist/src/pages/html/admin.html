@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moji Admin - Quản trị hệ thống</title>
+  <script type="module" crossorigin src="/assets/admin-Co7KCrKB.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/auth.service-DQP5X7kQ.js">
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-Dezn_h7o.js">
+  <link rel="modulepreload" crossorigin href="/assets/logout-DRXJFafC.js">
+  <link rel="stylesheet" crossorigin href="/assets/logout-vwWfSw6G.css">
+  <link rel="stylesheet" crossorigin href="/assets/admin-DlCklJQB.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar trái -->
+        <aside class="admin-sidebar">
+            <div class="admin-brand">
+                <img src="/assets/logo-BGb3qpCR.png" alt="Moji">
+                <div>
+                    <h2>Role: Admin</h2>
+                    <span id="admin-name">Quản trị viên</span>
+                </div>
+            </div>
+
+            <nav class="admin-nav">
+                <button type="button" class="nav-btn active" data-tab="tab-users">
+                    Quản lý người dùng
+                </button>
+                <button type="button" class="nav-btn" data-tab="tab-chats">
+                    Lịch sử trò chuyện
+                </button>
+            </nav>
+
+            <div class="admin-footer">
+                <a href="/chat" class="btn-outline">Mở trang Chat</a>
+                <button type="button" class="btn-danger js-logout-btn">Đăng xuất</button>
+            </div>
+        </aside>
+
+        <!-- Nội dung chính -->
+        <main class="admin-main">
+            <!-- TAB 1: QUẢN LÝ NGƯỜI DÙNG -->
+            <section id="tab-users" class="admin-panel">
+                <header class="panel-header">
+                    <div>
+                        <h1>Quản lý người dùng</h1>
+                        <p id="user-stats">Tổng: 0 tài khoản</p>
+                    </div>
+                    <input type="text" id="user-search" class="search-input" placeholder="Tìm theo tên, @username, email...">
+                </header>
+
+                <div class="table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Người dùng</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Vai trò</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="user-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB 2: LỊCH SỬ TRÒ CHUYỆN -->
+            <section id="tab-chats" class="admin-panel hidden">
+                <header class="panel-header">
+                    <div>
+                        <h1>Lịch sử trò chuyện</h1>
+                        <p id="conv-stats">Tổng: 0 cuộc hội thoại</p>
+                    </div>
+                    <input type="text" id="conv-search" class="search-input" placeholder="Tìm tên nhóm hoặc thành viên...">
+                </header>
+
+                <div class="chat-audit-grid">
+                    <div id="admin-conv-list" class="audit-conv-list"></div>
+
+                    <div class="audit-msg-box">
+                        <div id="audit-chat-title" class="audit-chat-header">
+                            Chọn một cuộc hội thoại để xem lịch sử tin nhắn
+                        </div>
+                        <div id="admin-msg-list" class="audit-msg-list"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>

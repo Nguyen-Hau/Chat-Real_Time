@@ -1,4 +1,14 @@
-import { createIcons, Video, Search, Ellipsis, PanelLeft } from "lucide";
+import {
+  createIcons,
+  Video,
+  Search,
+  Ellipsis,
+  PanelLeft,
+  X,
+  Camera,
+  Save,
+  ShieldCheck,
+} from "lucide";
 
 // Khởi tạo icon trong một vùng DOM cụ thể
 export function renderLucideIcons(root = document) {
@@ -8,6 +18,10 @@ export function renderLucideIcons(root = document) {
       Search,
       Ellipsis,
       PanelLeft,
+      X,
+      Camera,
+      Save,
+      ShieldCheck,
     },
     root,
   });

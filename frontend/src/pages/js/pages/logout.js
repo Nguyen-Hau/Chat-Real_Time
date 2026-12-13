@@ -1,5 +1,6 @@
 import { setToken } from "../axios.js";
 import { authService } from "../services/auth.service.js";
+import { disconnectSocket } from "../utils/socket.js";
 
 document.addEventListener("click", async (envent) => {
   const logoutBtn = envent.target.closest(".js-logout-btn");
@@ -13,7 +14,9 @@ document.addEventListener("click", async (envent) => {
     } finally {
       // 2. Dọn dẹp sạch sẽ bộ nhớ ở Frontend
       setToken(null);
-      localStorage.removeItem("currentUser");
+      disconnectSocket();
+      sessionStorage.removeItem("currentUser");
+      sessionStorage.removeItem("refreshToken");
 
       // 3. Chuyển về trang Đăng Nhập
       window.location.href = "/login";

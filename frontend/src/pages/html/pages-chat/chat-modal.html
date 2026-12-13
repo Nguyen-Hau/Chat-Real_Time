@@ -1,0 +1,263 @@
+<!-- Tạo Nhóm Chat Mới -->
+<div id="conv-modal" class="modal-overlay hidden" data-mode="group">
+    <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="conv-title">
+        <div class="modal-header">
+            <h3 id="conv-title">Tạo Nhóm Chat Mới</h3>
+            <button type="button" class="modal-close" aria-label="Đóng">&times;</button>
+        </div>
+
+        <form id="conv-form" class="modal-body">
+            <div id="group-field" class="form-group">
+                <label for="group-name">Tên nhóm</label>
+                <input type="text" id="group-name" placeholder="Ví dụ: Nhóm họp lớp" required>
+            </div>
+
+            <div class="form-group">
+                <label for="member-search">Chọn thành viên</label>
+                <input type="text" id="member-search" placeholder="Tìm tên bạn bè...">
+                <div id="member-list" class="member-box">
+                    <label class="member-item">
+                        <input type="checkbox" name="members" value="usr-2">
+                        <img src="/src/assets/avatar/images02.png" alt="An Nguyễn">
+                        <span>An Nguyễn</span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" id="conv-submit" class="btn-submit">Tạo nhóm</button>
+        </form>
+    </div>
+</div>
+
+<!-- Thêm bạn bè -->
+<div id="friend-modal" class="modal-overlay hidden">
+    <!-- -->
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="friend-title">
+        <div class="modal-header">
+            <h3 id="friend-title">Kết Bạn</h3>
+            <button type="button" class="modal-close" data-close aria-label="Đóng">&times;</button>
+        </div>
+
+        <!-- -->
+        <form id="friend-form" class="modal-body">
+            <div class="form-group">
+                <label for="friend-search">Tìm bằng username</label>
+                <input type="text" id="friend-search" placeholder="Nhập username..." required>
+            </div>
+
+            <div id="friend-result" class="result-box"></div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" data-close>Hủy</button>
+                <button type="submit" id="friend-submit" class="btn-submit">Tìm</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Thông Báo -->
+<div id="notif-modal" class="modal-overlay hidden">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="notif-title">
+        <div class="modal-header">
+            <h3 id="notif-title">Lời mời kết bạn</h3>
+            <button type="button" class="modal-close" data-close aria-label="Đóng">&times;</button>
+        </div>
+
+        <div class="modal-body">
+            <div class="tab-bar" role="tablist">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="req-in">Đã nhận</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="req-out">Đã gửi</button>
+            </div>
+
+            <div id="req-in" class="tab-panel" role="tabpanel">
+                <p class="empty-msg">Bạn chưa có lời mời kết bạn nào.</p>
+            </div>
+
+            <div id="req-out" class="tab-panel hidden" role="tabpanel">
+                <p class="empty-msg">Bạn chưa gửi lời mời kết bạn nào.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL PROFILE -->
+<div id="pf-modal" class="modal-overlay hidden">
+    <div class="modal-card modal-md" role="dialog" aria-modal="true" aria-labelledby="pf-title">
+        <header class="modal-header">
+            <h3 id="pf-title">Hồ sơ - Cài đặt</h3>
+            <button type="button" class="modal-close" data-close aria-label="Đóng">
+                <i data-lucide="x"></i>
+            </button>
+        </header>
+
+        <div class="modal-body">
+            <!-- Banner -->
+            <section class="pf-banner">
+                <div class="pf-avatar">
+                    <img id="pf-img" src="/src/assets/image/profile.jpg" alt="Ảnh đại diện">
+                    <label for="pf-file" class="pf-edit" title="Đổi ảnh đại diện">
+                        <i data-lucide="camera"></i>
+                    </label>
+                    <input type="file" id="pf-file" class="hidden" accept="image/*">
+                </div>
+
+                <div class="pf-info">
+                    <h4 id="pf-name">User Một</h4>
+                    <p id="pf-bio">Living life to the fullest ✨ Coffee lover ☕</p>
+                </div>
+
+                <span class="pf-status">Online</span>
+            </section>
+
+            <!-- Tabs (tái sử dụng .tab-bar & .tab-btn) -->
+            <div class="tab-bar" role="tablist" aria-label="Cài đặt hồ sơ">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="pf-account">Tài khoản</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="pf-config">Cấu hình</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="pf-security">Bảo mật</button>
+            </div>
+
+            <!-- Tab: Tài khoản -->
+            <form id="pf-account" class="pf-pane" role="tabpanel">
+                <h4>Thông tin cá nhân</h4>
+                <p class="pf-desc">Cập nhật thông tin hồ sơ của bạn.</p>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="pf-display">Tên hiển thị</label>
+                        <input type="text" id="pf-display" name="displayName" value="User Một">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pf-user">Tên người dùng</label>
+                        <input type="text" id="pf-user" value="user1" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pf-email">Email</label>
+                        <input type="email" id="pf-email" value="user1@gmail.com" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pf-phone">Số điện thoại</label>
+                        <input type="tel" id="pf-phone" name="phone" placeholder="Nhập số điện thoại">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="pf-bio-input">Giới thiệu</label>
+                    <textarea id="pf-bio-input" name="bio" rows="3">Living life to the fullest ✨ Coffee lover ☕</textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i data-lucide="save"></i>
+                    <span>Lưu thay đổi</span>
+                </button>
+            </form>
+
+            <!-- Tab: Cấu hình -->
+            <section id="pf-config" class="pf-pane hidden" role="tabpanel">
+                <h4>Cấu hình hiển thị</h4>
+                <div class="config-row">
+                    <label for="pf-theme">Chế độ tối</label>
+                    <input type="checkbox" id="pf-theme">
+                </div>
+            </section>
+
+            <!-- Tab: Bảo mật -->
+            <form id="pf-security" class="pf-pane hidden" role="tabpanel">
+                <h4>Đổi mật khẩu</h4>
+
+                <div class="form-group">
+                    <label for="pf-pass-old">Mật khẩu hiện tại</label>
+                    <input type="password" id="pf-pass-old" name="currentPassword" required autocomplete="current-password">
+                </div>
+
+                <div class="form-group">
+                    <label for="pf-pass-new">Mật khẩu mới</label>
+                    <input type="password" id="pf-pass-new" name="newPassword" required autocomplete="new-password">
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i data-lucide="shield-check"></i>
+                    <span>Đổi mật khẩu</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL TRÒ CHUYỆN 1-1 -->
+<div id="info-modal" class="modal-overlay hidden">
+    <div class="modal-card modal-md" role="dialog" aria-modal="true" aria-labelledby="info-title">
+        <div class="modal-header">
+            <h3 id="info-title">Thông tin cuộc trò chuyện</h3>
+            <button type="button" class="modal-close" data-close aria-label="Đóng">&times;</button>
+        </div>
+
+        <div class="modal-body">
+            <!-- Banner chung (Avatar, Tên, Trạng thái / Số thành viên) -->
+            <section class="pf-banner">
+                <div class="pf-avatar">
+                    <img id="info-img" src="/src/assets/avatar/images02.png" alt="Avatar">
+                </div>
+                <div class="pf-info">
+                    <h4 id="info-name">Tên hội thoại</h4>
+                    <p id="info-sub">@username hoặc 0 thành viên</p>
+                </div>
+            </section>
+
+            <!-- CHẾ ĐỘ 1-1 (direct) -->
+            <div id="info-direct" class="info-section hidden">
+                <div class="info-rows">
+                    <div class="info-row">
+                        <span class="info-label">Tên người dùng</span>
+                        <span id="info-username" class="info-value">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Email</span>
+                        <span id="info-email" class="info-value">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Số điện thoại</span>
+                        <span id="info-phone" class="info-value">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Giới thiệu</span>
+                        <span id="info-bio" class="info-value">-</span>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="btn-unfriend" class="btn-cancel">Hủy kết bạn</button>
+                    <button type="button" id="btn-delete-chat" class="btn-danger-full">Xóa cuộc trò chuyện</button>
+                </div>
+            </div>
+
+            <!-- CHẾ ĐỘ NHÓM (group) -->
+            <div id="info-group" class="info-section hidden">
+                <div class="tab-bar" role="tablist">
+                    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="info-members">
+                        Thành viên
+                    </button>
+                    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="info-media">
+                        Ảnh/File
+                    </button>
+                </div>
+
+                <div id="info-members" class="tab-panel" role="tabpanel">
+                    <p class="empty-msg">Đang tải thành viên...</p>
+                </div>
+
+                <div id="info-media" class="tab-panel hidden" role="tabpanel">
+                    <div id="info-media-grid" class="media-grid"></div>
+                    <div id="info-file-list" class="file-list"></div>
+                    <p id="info-media-empty" class="empty-msg">Chưa có ảnh hoặc tệp nào được gửi.</p>
+                </div>
+
+                <button type="button" id="btn-leave-group" class="btn-danger-full">
+                    Thoát nhóm
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

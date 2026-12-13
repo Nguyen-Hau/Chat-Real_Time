@@ -74,6 +74,12 @@ export const signin = async (req, res) => {
         message: "Tài khoản hoặc mật khẩu không chính xác!",
       });
     }
+    // kiểm tra tài khoản bị khóa
+    if (user.isActive === false) {
+      return res.status(403).json({
+        message: "Tài khoản của bạn đã bị Admin khóa!",
+      });
+    }
 
     // 2. Tạo AccessToken giới hạn 15m
     const accessToken = jwt.sign(
@@ -104,12 +110,14 @@ export const signin = async (req, res) => {
     return res.status(200).json({
       message: "Đăng nhập thành công!",
       accessToken,
+      refreshToken,
       user: {
         id: user._id || user.id,
         username: user.username,
         email: user.email,
         displayName: user.displayName,
         phone: user.phone,
+        role: user.role,
       },
     });
   } catch (error) {
@@ -123,7 +131,7 @@ export const signin = async (req, res) => {
 export const logout = async (req, res) => {
   try {
     // 1. lấy refreshToken từ cookie của resquest
-    const refreshToken = req.cookies?.refreshToken;
+    const refreshToken = req.body?.refreshToken || req.cookies?.refreshToken;
     //2. Nếu có refreshToken trong database thì thực hiện delete
     if (refreshToken) {
       await Session.deleteOne({ refreshToken });
@@ -131,7 +139,7 @@ export const logout = async (req, res) => {
     // 3. cũng delete refreshToken trên client
     res.clearCookie("refreshToken", {
       httpOnly: true,
-      secure: true,
+      secure: false,
       sameSite: "lax",
     });
 
@@ -146,7 +154,7 @@ export const logout = async (req, res) => {
 // Cấp lại Token
 export const refreshToken = async (req, res) => {
   try {
-    const refreshToken = req.cookies?.refreshToken;
+    const refreshToken = req.body?.refreshToken || req.cookies?.refreshToken;
 
     if (!refreshToken) {
       return res.status(401).json({

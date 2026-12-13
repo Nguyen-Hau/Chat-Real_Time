@@ -1,6 +1,8 @@
 import Conversation from "../models/conversation.Model.js";
 import Message from "../models/message.Model.js";
 
+import { softDeleteOne } from "../utils/conversationHelper.js";
+
 // tạo cuộc trò chuyện
 export const createConversation = async (req, res) => {
   try {
@@ -72,10 +74,30 @@ export const createConversation = async (req, res) => {
   }
 };
 
-//
+// xóa cuộc trò chuyện
 export const deleteConversation = async (req, res) => {
   try {
-  } catch (error) {}
+    const { conversationId } = req.body;
+    const userId = req.userId._id;
+
+    if (!Array.isArray(conversationId) || conversationId.length === 0) {
+      return res.status(400).json({
+        message: "Danh sách cuộc trò chuyện cần xóa không hợp lệ!",
+      });
+    }
+
+    const results = await Promise.all(
+      conversationIds.map((id) => softDeleteOne(id, userId)),
+    );
+    const count = results.filter(Boolean).length;
+
+    return res.status(200).json({
+      message: `Đã xóa ${count} cuộc trò chuyện!`,
+    });
+  } catch (error) {
+    console.error("Lỗi khi tạo conversation", error);
+    return res.status(500).json({ message: "Lỗi hệ thống: " + error.message });
+  }
 };
 
 // lấy cuộc trò chuyện
@@ -86,10 +108,10 @@ export const getConversations = async (req, res) => {
     const conversations = await Conversation.find({
       "participants.userId": userId,
     })
-      .sort({ lastMessagAt: -1, updatedAt: -1 })
+      .sort({ lastMessageAt: -1, updatedAt: -1 })
       .populate({
         path: "participants.userId",
-        select: "displayName avatarUrl",
+        select: "displayName username email phone bio avatarUrl",
       })
       .populate({
         path: "lastMessage.senderId",
@@ -97,12 +119,28 @@ export const getConversations = async (req, res) => {
       })
       .populate({ path: "seenBy", select: "displayName avatarUrl" });
 
-    const formatted = conversations.map((convo) => {
+    const visibleConversations = conversations.filter((convo) => {
+      const delEntry = (convo.deleteBy || []).find(
+        (d) => d.userId?.toString() === userId.toString(),
+      );
+
+      if (!delEntry) return true;
+
+      const lastTime = convo.lastMessageAt || convo.updatedAt;
+
+      return lastTime && new Date(lastTime) > new Date(delEntry.deletedAt);
+    });
+
+    const formatted = visibleConversations.map((convo) => {
       const participants = (convo.participants || []).map((p) => ({
         _id: p.userId?._id,
         displayName: p.userId?.displayName,
         avatarUrl: p.userId?.avatarUrl ?? null,
         joinedAt: p.joinedAt,
+        username: p.userId?.username,
+        email: p.userId?.email,
+        phone: p.userId?.phone,
+        bio: p.userId?.bio,
       }));
 
       return {
@@ -122,7 +160,23 @@ export const getConversations = async (req, res) => {
 // Rời nhóm hoặc ẩn/xóa cuộc hội thoại.
 export const removeConversation = async (req, res) => {
   try {
-  } catch (error) {}
+    const { conversationId } = req.params;
+    const userId = req.user._id;
+
+    const ok = await softDeleteOne(conversationId, userId);
+    if (!ok) {
+      return res.status(404).json({
+        message: "Không tìm thấy cuộc trò chuyện hoặc bạn không có quyền xóa!",
+      });
+    }
+
+    return res.status(200).json({
+      message: "Đã xóa cuộc trò chuyện!",
+    });
+  } catch (error) {
+    console.error("Lỗi khi tạo conversation", error);
+    return res.status(500).json({ message: "Lỗi hệ thống: " + error.message });
+  }
 };
 
 // lấy tin nhắn
@@ -131,15 +185,30 @@ export const getMessage = async (req, res) => {
     const { conversationId } = req.params;
     const { limit = 50, cursor } = req.query;
 
-    const query = { conversationId };
+    const userId = req.user._id;
+    const conv = await Conversation.findById(conversationId)
+      .select("deleteBy")
+      .lean();
 
-    if (cursor) {
-      query.createAt = { $lt: new Date(cursor) };
+    const delEntry = (conv?.deleteBy || []).find(
+      (d) => d.userId?.toString() === userId.toString(),
+    );
+
+    const query = { conversationId };
+    if (delEntry?.deletedAt && cursor) {
+      query.createdAt = {
+        $gt: new Date(delEntry.deletedAt),
+        $lt: new Date(cursor),
+      };
+    } else if (delEntry?.deletedAt) {
+      query.createdAt = { $gt: new Date(delEntry.deletedAt) };
+    } else if (cursor) {
+      query.createdAt = { $lt: new Date(cursor) };
     }
 
     let message = await Message.find(query)
-      .sort({ createAt: -1 })
-      .limit(Number(limit + 1));
+      .sort({ createdAt: -1 })
+      .limit(Number(limit) + 1);
 
     let nextCursor = null;
 

@@ -3,16 +3,17 @@ import { authService } from "../services/auth.service.js";
 
 // 0. Tự động chuyển hướng sang chat.html nếu đã đăng nhập từ trước
 async function checkExistingSession() {
-  const currentUser = localStorage.getItem("currentUser");
+  const currentUser = sessionStorage.getItem("currentUser");
   if (!currentUser) return;
   try {
     const response = await authService.refreshToken();
     if (response.data?.accessToken) {
       setToken(response.data.accessToken);
-      window.location.href = "/chat";
+      window.location.href = savedUser?.role === "admin" ? "/admin" : "/chat";
     }
   } catch {
-    localStorage.removeItem(currentUser);
+    sessionStorage.removeItem("currentUser");
+    sessionStorage.removeItem("refreshToken");
   }
 }
 
@@ -47,7 +48,7 @@ function cleanError(inputElement) {
   }
 }
 
-function showError(inpurtElement, message) {
+function showError(inputElement, message) {
   const formGroup = inputElement.parentElement;
   formGroup.classList.add("invalid");
   const errorElement = formGroup.querySelector(".form-message");
@@ -71,11 +72,12 @@ signinForm.addEventListener("submit", async (event) => {
       setToken(finalToken);
 
       if (user) {
-        localStorage.setItem("currentUser", JSON.stringify(user));
+        sessionStorage.setItem("currentUser", JSON.stringify(user));
+        sessionStorage.setItem("refreshToken", response.data.refreshToken);
       }
       alert("Đăng nhập thành công!");
 
-      window.location.href = "/chat";
+      window.location.href = user?.role === "admin" ? "/admin" : "/chat";
     }
   } catch (error) {
     console.error("Lỗi đăng nhập: ", error);

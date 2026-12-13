@@ -5,12 +5,16 @@
     min-height: 0;
 }
 
+.hidden {
+    display: none !important;
+}
+
 /* ====== Phần Trên: logo & tháo tác Dark/Bright ====== */
 /*
 LOGO
 */
 .sidebar-header {
-    background: linear-gradient(135deg, #5b21b6 0%, #be83fd 50%, #6c2bd9 150%);
+    background: linear-gradient(135deg, #5B8FD9 0%, #8DB9F0 55%, #E9E8F8 150%);
     background-size: 400% 400%;
     animation: gradientMove 10s ease infinite;
 
@@ -122,7 +126,7 @@ Di chuyển công tắc
 .new-message-card:hover {
     border-color: var(--primary-color);
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(108, 43, 217, 0.12);
+    box-shadow: 0 4px 12px rgba(91, 143, 217, 0.18);
 }
 
 .new-message-icon {
@@ -201,7 +205,7 @@ Di chuyển công tắc
     gap: 10px;
     width: 100%;
     padding: 8px 10px;
-    border: 0;
+    border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
     color: var(--text-color);
     text-align: left;
@@ -216,7 +220,7 @@ Di chuyển công tắc
 }
 
 .conversation-item.active {
-    background: rgba(110, 61, 194, 0.1);
+    background: rgba(141, 185, 240, 0.25);
 }
 
 .conversation-item:focus-visible,
@@ -290,9 +294,13 @@ Avatar
 
 .conversation-row {
     position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
     width: 100%;
 }
 
+/* tin nhắn hiện trên dan sách*/
 .conversation-preview {
     flex: 1;
     min-width: 0;
@@ -303,6 +311,7 @@ Avatar
     white-space: nowrap;
 }
 
+/* Thiết ké phần tùy chọn*/
 .conversation-more-btn {
     position: absolute;
     right: 8px;
@@ -340,6 +349,7 @@ Avatar
     background: var(--input-bg);
 }
 
+/* số tin nhắn chưa đọc*/
 .unread-badge {
     background-color: var(--primary-color);
     border-radius: 50%;
@@ -464,7 +474,14 @@ Avatar
 }
 
 .profile-menu-item:hover {
-    background-color: var(--input-bg);
+    transform: translateY(-1px);
+    border: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(3, 19, 240, 0.12);
+}
+
+.profile-menu-item:hover {
+    color: var(--input-bg);
+    background-color: var(--p-500);
 }
 
 .menu-item-icon {
@@ -485,10 +502,11 @@ Avatar
 
 /* Log-out*/
 .logout-item { 
-    color: #ef4444;;
+    color: #ef4444;
 }
 
 .logout-item:hover {
+    color: #ef4444;
     background-color: var(--input-bg);
 }
 
@@ -539,6 +557,108 @@ Avatar
 .btn-logout:hover {
     background-color: rgba(239, 68, 68, 0.1);
     border-color: #ef4444;
+}
+
+/* Khi bật chế độ chọn nhiều thì hiện checkbox và ẩn nút ... */
+.conversation-checkbox {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary-color);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.sidebar-container.select-mode .conversation-checkbox {
+    display: block !important;
+}
+
+.sidebar-container.select-mode .conversation-more-btn {
+    display: none;
+}
+
+.action-menu {
+    position: fixed;
+    z-index: 300;
+    min-width: 140px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+}
+
+.action-item {
+    width: 100%;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.action-item:hover {
+    background: var(--input-bg);
+}
+
+.action-item.danger {
+    color: #ef4444;
+}
+
+/* Thanh hành động khi chọn nhiều */
+.delete-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-top: 1px solid var(--border-color);
+    background: var(--card-bg);
+}
+
+#selected-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.delete-bar .actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.delete-bar .btn-cancel,
+.delete-bar .btn-delete {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.delete-bar .btn-cancel {
+    border: 1px solid var(--border-color);
+    background: var(--input-bg);
+    color: var(--text-color);
+}
+
+.delete-bar .btn-delete {
+    border: none;
+    background: #ef4444;
+    color: #ffffff;
+}
+
+.delete-bar .btn-delete:hover {
+    opacity: 0.9;
 }
 
 /* ======  Phần hoạt động ======*/

@@ -15,9 +15,11 @@ export const authService = {
     return await apiClient.post("/auth/signin", { username, password });
   },
   logout: async () => {
-    return await apiClient.post("/auth/logout");
+    const refreshToken = sessionStorage.getItem("refreshToken");
+    return await apiClient.post("/auth/logout", { refreshToken });
   },
   refreshToken: async () => {
-    return await apiClient.post("/auth/refresh-token");
+    const refreshToken = sessionStorage.getItem("refreshToken");
+    return await apiClient.post("/auth/refresh-token", { refreshToken });
   },
 };

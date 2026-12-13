@@ -8,11 +8,12 @@ export const addFriend = async (req, res) => {
     const { to, message } = req.body;
     const from = req.user._id;
 
-    if (from === to) {
+    if (from.toString() === to) {
       return res.status(400).json({
         message: "Không thể gửi lời mời cho chính mình!",
       });
     }
+
     // Ktra người được gửi lời mời có tồn tại không
     const userExists = await User.exists({ _id: to });
     if (!userExists) {
@@ -43,6 +44,7 @@ export const addFriend = async (req, res) => {
         message: "Đã là bạn bè!",
       });
     }
+
     if (existingRequest) {
       return res.status(400).json({
         message: "Đã gửi lời mời trước đó!",
@@ -92,7 +94,7 @@ export const acceptFriendRequest = async (req, res) => {
     });
 
     // tìm đến id gửi lời mời và từ chối
-    await FriendRequest.findByIdAndDelete({ _id: requestId });
+    await FriendRequest.findByIdAndDelete(requestId);
 
     const from = await User.findById(request.from)
       .select("_id displayName avatarUrl")
@@ -133,7 +135,7 @@ export const declineFriendRequest = async (req, res) => {
       });
     }
     // Từ chối lời mời kết bạn
-    await FriendRequest.findByIdAndDelete({ _id: requestId });
+    await FriendRequest.findByIdAndDelete(requestId);
 
     return res.status(200).json({
       message: "Đã từ chối lời mời kết bạn!",

@@ -38,6 +38,15 @@ const userSchema = new mongoose.Schema(
       type: String,
       sparse: true, // cho phep null, neu co khong duoc trung
     },
+    role: {
+      type: String,
+      enum: ["user", "admin"],
+      default: "user",
+    },
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
   },
   {
     timestamps: true,

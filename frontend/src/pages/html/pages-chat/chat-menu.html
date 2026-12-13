@@ -39,28 +39,7 @@
 
             <!---->
             <div id="group-list" class="conversation-list">
-                <div class="conversation-row">
-                    <button type="button" class="conversation-item active" data-conversation-id="conv_group_1" data-type="group">
-                        <span class="conversation-avatar">
-                            <img src="/src/assets/avatar/images02.png" alt="Avatar">
-                        </span>
-
-                        <span class="conversation-infor">
-                            <span class="conversation-top">
-                                <span class="conversation-name">Nhóm Khóa Luận K66</span>
-                                <span class="conversation-time">10:30</span>
-                            </span>
-                            <span class="conversation-bottom">
-                                <span class="conversation-preview">Đô: Tối nay họp chốt API nhé</span>
-                                <span class="unread-badge">3</span>
-                            </span>
-                        </span>
-                    </button>
-
-                    <button type="button" class="conversation-more-btn" title="Tùy chọn" aria-label="Tùy chọn cuộc trò chuyện">
-                        <i data-lucide="ellipsis"></i>
-                    </button>
-                </div>
+                <!-- THANH NHÓM CHAT -->
             </div>
         </section>
 
@@ -79,32 +58,7 @@
 
             <!---->
             <div id="friend-list" class="conversation-list">
-                <div class="conversation-row">
-                    <button type="button" class="conversation-item" data-conversation-id="conv_direct_1" data-user-id="user_2" data-type="dirent">
-                        <!-- Avatar-->
-                        <span class="conversation-avatar">
-                            <img src="/src/assets/avatar/images02.png" alt="Avatar">
-                            <span class="status-indicator online"></span>
-                        </span>
-
-                        <!-- Tên Bạn -->
-                        <span class="conversation-infor">
-                            <span class="conversation-top">
-                                <span class="conversation-name">Trần Thanh Đô</span>
-                                <span class="conversation-time">9:30</span>
-                            </span>
-                            <!-- Content -->
-                            <span class="conversation-bottom">
-                                <span class="conversation-preview">
-                                    Ok bạn, mình đã nhận được file
-                                </span>
-                            </span>
-                        </span >
-                    </button>
-                    <button type="button" class="conversation-more-btn" title="Tùy chọn" aria-label="Tùy chọn cuộc trò chuyện">
-                        <i data-lucide="ellipsis"></i>
-                    </button>
-                </div>
+                <!-- THANH BẠN BÈ -->
             </div>
         </section>
     </div>
@@ -161,4 +115,58 @@
             Đăng xuất
         </button>
     </footer>
+
+    <!-- Thiết kế phần danh sách Nhóm Chat/ Bạn bè-->
+    <template id="conversation-item-template">
+
+        <div class="conversation-row">
+            <input type="checkbox" class="conversation-checkbox hidden" aria-label="Chọn cuộc trò chuyện">
+            <button type="button" class="conversation-item">
+                <span class="conversation-avatar">
+                    <img src="/src/assets/avatar/images02.png" alt="avatar">
+                    <span class="status-indicator online hidden"></span>
+                </span>
+
+                <span class="conversation-infor">
+                    <span class="conversation-top">
+                        <span class="conversation-name"></span>
+                        <span class="conversation-time"></span>
+                    </span>
+
+                    <span class="conversation-bottom">
+                        <span class="conversation-preview"></span>
+                        <span class="unread-badge hidden"></span>
+                    </span>
+                </span>
+            </button>
+
+            <!-- Tùy chọn cuộc trò chuyện -->
+            <button
+                type="button"
+                class="conversation-more-btn"
+                title="Tùy chọn"
+                aria-label="Tùy chọn cuộc trò chuyện">
+                <i data-lucide="ellipsis"></i>
+            </button>
+        </div>
+    </template>
+
+    <!-- -->
+    <div id="delete-bar" class="delete-bar hidden">
+        <span id="selected-count">Đã chọn 0</span>
+        <div class="actions">
+            <button type="button" id="btn-cancel" class="btn-cancel">Hủy</button>
+            <button type="button" id="btn-delete" class="btn-delete">Xóa</button>
+        </div>
+    </div>
+    <!-- -->
+    <div id="action-menu" class="action-menu hidden" role="menu">
+        <button type="button" class="action-item danger" data-action="delete-one" role="menuitem">
+            Xóa
+        </button>
+        <button type="button" class="action-item" data-action="select-many" role="menuitem">
+            Chọn nhiều
+        </button>
+    </div>
 </div>
+

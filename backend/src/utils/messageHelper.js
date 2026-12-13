@@ -10,8 +10,14 @@ export const updateConversationAfterCreateMessage = (
     lastMessage: {
       _id: message._id, // Id tin nhắn
       senderId, // Id người gửi
-      connent: message.connect, // Nội dung tin nhắn
-      createdAt: message.createAt, // Tg tạo tin nhắn
+      content:
+        message.content ||
+        (message.imgUrl
+          ? "[Hình ảnh]"
+          : message.fileName
+            ? `[Tệp] ${message.fileName}`
+            : ""),
+      createdAt: message.createdAt, // Tg tạo tin nhắn
     },
   });
 

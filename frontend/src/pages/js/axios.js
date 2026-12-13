@@ -1,64 +1,103 @@
 import axios from "axios";
 import { API_BASE_URL } from "./config.js";
 
-// 1. Quản lý AccessToken trong bộ nhớ RAM
+// 1. Quản lý Access Token trong RAM
 let inMemoryToken = null;
-// Ghi
+
 export const setToken = (token) => {
   inMemoryToken = token;
 };
-// Đọc
-export const getToken = () => {
-  return inMemoryToken;
-};
 
-// 2. Khởi tạo Axios Instance
-// Cấu trúc: axios.create() — tạo instance riêng với config mặc định
+export const getToken = () => inMemoryToken;
+
+// 2. Promise dùng chung cho các request cần refresh
+let refreshPromise = null;
+
+// 3. Khởi tạo Axios Instance
 const apiClient = axios.create({
-  baseURL: API_BASE_URL, // Địa chỉ gốc của BE
+  baseURL: import.meta.env.VITE_API_URL || API_BASE_URL,
   headers: {
-    "Content-Type": "application/json", // Báo BE biết body là JSON
+    "Content-Type": "application/json",
   },
-  withCredentials: true, // Tự động gửi Cookie trong mỗi request
+  withCredentials: true,
 });
 
-// 3. Request Interceptor: Đính kèm Token vào Header trước khi gửi request
-apiClient.interceptors.request.use((config) => {
-  const token = getToken();
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`; // Đính kèm vào Header
-  }
-  return config; // Cho request tiếp tục đi
-});
+// 4. Request Interceptor
+apiClient.interceptors.request.use(
+  (config) => {
+    const token = getToken();
 
-// 4. Response Interceptor: Tự động xin lại Token mới khi AccessToken bị hết hạn (Lỗi 401)
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    return config;
+  },
+  (error) => Promise.reject(error),
+);
+
+// 5. Response Interceptor
 apiClient.interceptors.response.use(
-  (response) => response, // Nếu resquest thành công (200) -> Trả kết quả bình thường
+  (response) => response,
+
   async (error) => {
-    const originalResquest = error.config;
-    const isUnauthorized = error.response?.status === 401;
-    const isRefreshTokenApi = originalResquest.url?.includes(
+    const originalRequest = error.config;
+
+    // Không có request config hoặc không phải lỗi 401
+    if (!originalRequest || error.response?.status !== 401) {
+      return Promise.reject(error);
+    }
+
+    const isRefreshTokenApi = originalRequest.url?.includes(
       "/auth/refresh-token",
     );
-    if (isUnauthorized && !originalResquest._retry && !isRefreshTokenApi) {
-      originalResquest._retry = true;
-      try {
-        const response = await apiClient.post("/auth/refresh-token");
-        const newAccessToken = response.data.accessToken;
 
-        setToken(newAccessToken);
-
-        originalResquest.headers.Authorization = `Bearer ${newAccessToken}`;
-
-        return apiClient(originalResquest);
-      } catch (refreshError) {
-        setToken(null);
-        localStorage.removeItem("currentUser");
-        window.location.href = "login.html";
-        return Promise.reject(refreshError);
-      }
+    // Không refresh lại request refresh-token hoặc request đã retry
+    if (isRefreshTokenApi || originalRequest._retry) {
+      return Promise.reject(error);
     }
-    return Promise.reject(error);
+
+    originalRequest._retry = true;
+
+    try {
+      // Chỉ tạo một request refresh cho nhiều request đang chờ
+      if (!refreshPromise) {
+        const storedRefreshToken = sessionStorage.getItem("refreshToken");
+        refreshPromise = apiClient
+          .post("/auth/refresh-token", { refreshToken: storedRefreshToken })
+          .then((response) => {
+            const newAccessToken = response.data?.accessToken;
+
+            if (!newAccessToken) {
+              throw new Error("Không nhận được Access Token mới");
+            }
+
+            setToken(newAccessToken);
+
+            return newAccessToken;
+          })
+          .finally(() => {
+            refreshPromise = null;
+          });
+      }
+
+      // Các request khác cùng chờ Promise này
+      const newAccessToken = await refreshPromise;
+
+      originalRequest.headers = originalRequest.headers || {};
+      originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+
+      // Gửi lại request ban đầu
+      return apiClient(originalRequest);
+    } catch (refreshError) {
+      setToken(null);
+      sessionStorage.removeItem("currentUser");
+      sessionStorage.removeItem("refreshToken");
+      window.location.href = "/login";
+
+      return Promise.reject(refreshError);
+    }
   },
 );
+
 export default apiClient;

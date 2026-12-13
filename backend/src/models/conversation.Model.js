@@ -67,6 +67,22 @@ const lastMessageSchema = new mongoose.Schema(
   },
 );
 
+const deleteBySchema = new mongoose.Schema(
+  {
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+    },
+    deletedAt: {
+      type: Date,
+      default: Date.now,
+    },
+  },
+  {
+    _id: false,
+  },
+);
+
 // Cuộc hội thoại
 const conversationSchame = new mongoose.Schema(
   {
@@ -100,11 +116,14 @@ const conversationSchame = new mongoose.Schema(
         ref: "User",
       },
     ],
-
     unreadCounts: {
       type: Map,
       of: Number,
       default: {},
+    },
+    deleteBy: {
+      type: [deleteBySchema],
+      default: [],
     },
   },
   {
@@ -112,7 +131,7 @@ const conversationSchame = new mongoose.Schema(
   },
 );
 
-conversationSchame.index({ "participant.userId": 1, lastMessageAt: -1 });
+conversationSchame.index({ "participants.userId": 1, lastMessageAt: -1 });
 
 const Conversation = mongoose.model("Conversation", conversationSchame);
 export default Conversation;
